@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": "Bluesky public search",
+  "generated_at": "2026-12-28T22:39:30.662465Z",
+  "window_days": 7,
+  "topics": [
+    {
+      "id": "groundwater",
+      "label": "地下水・井戸水",
+      "post_count": 7,
+      "capped": true,
+      "first_seen": "2026-12-24T00:40:14.249000Z",
+      "last_seen": "2026-12-28T15:01:54.145000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja"
+    },
+    {
+      "id": "rumbling",
+      "label": "地鳴り・異臭",
+      "post_count": 4,
+      "capped": false,
+      "first_seen": "2026-12-24T21:39:21.642000Z",
+      "last_seen": "2026-12-28T03:04:10.547000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja"
+    },
+    {
+      "id": "animals",
+      "label": "動物の異常行動",
+      "post_count": 1,
+      "capped": false,
+      "first_seen": "2026-12-27T21:06:11.155000Z",
+      "last_seen": "2026-12-27T21:06:11.155000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%8B%95%E7%89%A9%20lang%3Aja"
+    }
+  ],
+  "query_count": 10,
+  "successful_query_count": 10,
+  "notes": [
+    "公開投稿のキーワード検索結果であり、SNS全体の投稿数・世論・地震活動を代表しません。",
+    "投稿本文・アカウント名は保存せず、テーマ別件数と検索リンクのみを掲載します。",
+    "話題の多さは地震の前兆や発生確率を示しません。候補は別途、気象庁データで検証します。",
+    "検索結果はAPIの取得上限・検索仕様・重複投稿等の影響を受けます。"
+  ],
+  "partial_failures": 0
+}
