@@ -1,5 +1,24 @@
 [
   {
+    "event_id": "20261229060325",
+    "origin_time": "2026-12-29T06:03:00+09:00",
+    "latest_report_time": "2026-12-29T06:05:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "長野県南部",
+    "hypocenter": {
+      "latitude": 35.9,
+      "longitude": 137.6,
+      "depth_km": 10.0
+    },
+    "magnitude": 2.9,
+    "magnitude_text": "2.9",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20261228173635",
     "origin_time": "2026-12-28T17:36:00+09:00",
     "latest_report_time": "2026-12-28T17:39:00+09:00",
