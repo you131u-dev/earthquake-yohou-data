@@ -1,0 +1,84 @@
+{
+  "source": "気象庁・地震月報（カタログ編）",
+  "period": {
+    "start": "2015-01-01",
+    "end": "2024-12-31"
+  },
+  "target": "M5.0以上の地震",
+  "phase_method": "2000-01-06 18:14 UTCを平均新月基準とする平均朔望月29.530588853日の近似",
+  "classification": "JST各日の正午における平均月齢。新月または満月から指定日数以内",
+  "total_m5plus_events": 1666,
+  "total_days": 3653,
+  "new_moon_days_within_1d": 248,
+  "full_moon_days_within_1d": 248,
+  "new_moon_events_within_1d": 88,
+  "full_moon_events_within_1d": 105,
+  "sensitivity": [
+    {
+      "window_days": 0.5,
+      "near_days": 248,
+      "other_days": 3405,
+      "near_m5plus_events": 79,
+      "other_m5plus_events": 1587,
+      "near_events_per_100_days": 31.855,
+      "other_events_per_100_days": 46.608,
+      "rate_ratio": 0.6835,
+      "ci95": [
+        0.5452,
+        0.8567
+      ],
+      "p_value": 0.000962
+    },
+    {
+      "window_days": 1.0,
+      "near_days": 496,
+      "other_days": 3157,
+      "near_m5plus_events": 193,
+      "other_m5plus_events": 1473,
+      "near_events_per_100_days": 38.911,
+      "other_events_per_100_days": 46.658,
+      "rate_ratio": 0.834,
+      "ci95": [
+        0.7178,
+        0.969
+      ],
+      "p_value": 0.017703
+    },
+    {
+      "window_days": 1.5,
+      "near_days": 743,
+      "other_days": 2910,
+      "near_m5plus_events": 295,
+      "other_m5plus_events": 1371,
+      "near_events_per_100_days": 39.704,
+      "other_events_per_100_days": 47.113,
+      "rate_ratio": 0.8427,
+      "ci95": [
+        0.7431,
+        0.9557
+      ],
+      "p_value": 0.007676
+    },
+    {
+      "window_days": 2.0,
+      "near_days": 991,
+      "other_days": 2662,
+      "near_m5plus_events": 429,
+      "other_m5plus_events": 1237,
+      "near_events_per_100_days": 43.29,
+      "other_events_per_100_days": 46.469,
+      "rate_ratio": 0.9316,
+      "ci95": [
+        0.8347,
+        1.0397
+      ],
+      "p_value": 0.205932
+    }
+  ],
+  "limitations": [
+    "月齢は平均朔望月による近似で、天文暦による厳密な月相計算ではない。",
+    "地震数の単純な発生率比較であり、余震系列・地域差・深さ・観測条件などを完全には調整していない。",
+    "信頼区間とp値は独立したポアソン発生を仮定した参考値で、地震系列の依存性を考慮していない。",
+    "関連が見つかっても因果関係、個別地震の予知、将来の発生確率を意味しない。"
+  ]
+}\n
