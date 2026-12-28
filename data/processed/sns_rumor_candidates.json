@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2026-12-28T22:40:18.828505Z",
+  "generated_at": "2026-12-28T22:43:50.144669Z",
   "window_days": 7,
   "topics": [
     {
@@ -11,7 +12,15 @@
       "capped": false,
       "first_seen": "2026-12-24T00:40:14.249000Z",
       "last_seen": "2026-12-28T15:01:54.145000Z",
-      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja"
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
+      "assessment": {
+        "status": "external_data",
+        "status_label": "別データが必要",
+        "summary": "井戸ごとの水位・水温・水質を継続測定した観測データが必要です。",
+        "required_data": "井戸の位置、連続水位・水温記録、揚水や降雨の記録",
+        "method": "降雨・揚水・季節変動を考慮し、観測変化と地震記録を比較します。",
+        "limitation": "JMA地震記録だけでは地下水の変化を確認できません。"
+      }
     },
     {
       "id": "rumbling",
@@ -20,7 +29,15 @@
       "capped": false,
       "first_seen": "2026-12-24T21:39:21.642000Z",
       "last_seen": "2026-12-28T03:04:10.547000Z",
-      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja"
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
+      "assessment": {
+        "status": "external_data",
+        "status_label": "別データが必要",
+        "summary": "地鳴りと異臭は別の現象です。音響・環境観測と地点情報が必要です。",
+        "required_data": "録音・音響計測、臭気・大気観測、発生時刻と地点",
+        "method": "現象ごとに分け、観測機器の記録と地震の時刻・距離を照合します。",
+        "limitation": "JMA地震記録だけでは音や臭いの有無を確認できません。"
+      }
     },
     {
       "id": "animals",
@@ -29,7 +46,15 @@
       "capped": false,
       "first_seen": "2026-12-27T21:06:11.155000Z",
       "last_seen": "2026-12-27T21:06:11.155000Z",
-      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%8B%95%E7%89%A9%20lang%3Aja"
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%8B%95%E7%89%A9%20lang%3Aja",
+      "assessment": {
+        "status": "external_data",
+        "status_label": "別データが必要",
+        "summary": "動物の種類・行動・観察時刻・場所を継続記録したデータが必要です。",
+        "required_data": "観察ログ、通常時の基準、観察地点、観察者数",
+        "method": "通常時との行動頻度を比較し、地震記録との時間・距離関係を検証します。",
+        "limitation": "SNSの体験談だけでは通常時の頻度や報告されなかった事例が分かりません。"
+      }
     }
   ],
   "query_count": 10,
@@ -38,7 +63,8 @@
     "公開投稿のキーワード検索結果であり、SNS全体の投稿数・世論・地震活動を代表しません。",
     "投稿本文・アカウント名は保存せず、テーマ別件数と検索リンクのみを掲載します。",
     "話題の多さは地震の前兆や発生確率を示しません。候補は別途、気象庁データで検証します。",
-    "検索結果はAPIの取得上限・検索仕様・重複投稿等の影響を受けます。"
+    "検索結果はAPIの取得上限・検索仕様・重複投稿等の影響を受けます。",
+    "検証区分は公開情報と利用可能なデータに基づく事前仕分けであり、投稿内容を読んだ判定や科学的結論ではありません。"
   ],
   "partial_failures": 0
 }
