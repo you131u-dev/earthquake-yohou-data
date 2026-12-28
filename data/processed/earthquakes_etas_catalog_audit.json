@@ -38,6 +38,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 31,
+      "m5plus_count": 10,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -143,6 +146,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "110 to 120",
       "event_count_m3plus_depth_le_100km": 2,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -248,6 +254,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 5632,
+      "m5plus_count": 173,
+      "m6plus_count": 27,
+      "candidate_etas_event_count": 4882,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -269,6 +278,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 838,
+      "m5plus_count": 9,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 676,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -290,6 +302,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 697,
+      "m5plus_count": 42,
+      "m6plus_count": 2,
+      "candidate_etas_event_count": 215,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.3,
@@ -383,6 +398,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 112,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -488,6 +506,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 8142,
+      "m5plus_count": 130,
+      "m6plus_count": 11,
+      "candidate_etas_event_count": 1139,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.1,
@@ -569,6 +590,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 4515,
+      "m5plus_count": 106,
+      "m6plus_count": 11,
+      "candidate_etas_event_count": 1451,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.7,
@@ -626,6 +650,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 1,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -731,6 +758,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 1,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -836,6 +866,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 259,
+      "m5plus_count": 1,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -941,6 +974,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 5047,
+      "m5plus_count": 95,
+      "m6plus_count": 11,
+      "candidate_etas_event_count": 1250,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.9,
@@ -1010,6 +1046,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 465,
+      "m5plus_count": 39,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 255,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.2,
@@ -1097,6 +1136,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 8,
+      "m5plus_count": 2,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -1202,6 +1244,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 4,
+      "m5plus_count": 4,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -1307,6 +1352,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 4499,
+      "m5plus_count": 137,
+      "m6plus_count": 25,
+      "candidate_etas_event_count": 3873,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -1328,6 +1376,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 950,
+      "m5plus_count": 18,
+      "m6plus_count": 2,
+      "candidate_etas_event_count": 781,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -1349,6 +1400,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 1154,
+      "m5plus_count": 53,
+      "m6plus_count": 7,
+      "candidate_etas_event_count": 279,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.3,
@@ -1442,6 +1496,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 196,
+      "m5plus_count": 6,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -1547,6 +1604,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 3986,
+      "m5plus_count": 71,
+      "m6plus_count": 12,
+      "candidate_etas_event_count": 3294,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -1568,6 +1628,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 6879,
+      "m5plus_count": 143,
+      "m6plus_count": 19,
+      "candidate_etas_event_count": 2091,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.7,
@@ -1625,6 +1688,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 237,
+      "m5plus_count": 4,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -1730,6 +1796,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 5765,
+      "m5plus_count": 170,
+      "m6plus_count": 18,
+      "candidate_etas_event_count": 1330,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.0,
@@ -1805,6 +1874,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 1315,
+      "m5plus_count": 278,
+      "m6plus_count": 26,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -1910,6 +1982,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 4,
+      "m5plus_count": 3,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -2015,6 +2090,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 5210,
+      "m5plus_count": 153,
+      "m6plus_count": 20,
+      "candidate_etas_event_count": 4374,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2036,6 +2114,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 816,
+      "m5plus_count": 8,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 648,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2057,6 +2138,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 1918,
+      "m5plus_count": 85,
+      "m6plus_count": 6,
+      "candidate_etas_event_count": 489,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.4,
@@ -2156,6 +2240,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 138,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -2261,6 +2348,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 2581,
+      "m5plus_count": 39,
+      "m6plus_count": 4,
+      "candidate_etas_event_count": 2118,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2282,6 +2372,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 36295,
+      "m5plus_count": 850,
+      "m6plus_count": 128,
+      "candidate_etas_event_count": 4830,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.2,
@@ -2369,6 +2462,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 203,
+      "m5plus_count": 2,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -2474,6 +2570,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 4926,
+      "m5plus_count": 125,
+      "m6plus_count": 12,
+      "candidate_etas_event_count": 1737,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.7,
@@ -2531,6 +2630,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 1226,
+      "m5plus_count": 162,
+      "m6plus_count": 11,
+      "candidate_etas_event_count": 561,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.4,
@@ -2630,6 +2732,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 1,
+      "m5plus_count": 1,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -2735,6 +2840,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 4989,
+      "m5plus_count": 117,
+      "m6plus_count": 15,
+      "candidate_etas_event_count": 4237,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2756,6 +2864,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 811,
+      "m5plus_count": 15,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 683,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2777,6 +2888,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 869,
+      "m5plus_count": 54,
+      "m6plus_count": 9,
+      "candidate_etas_event_count": 395,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.0,
@@ -2852,6 +2966,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 748,
+      "m5plus_count": 11,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 622,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2873,6 +2990,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 3757,
+      "m5plus_count": 54,
+      "m6plus_count": 11,
+      "candidate_etas_event_count": 3126,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -2894,6 +3014,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 13719,
+      "m5plus_count": 215,
+      "m6plus_count": 23,
+      "candidate_etas_event_count": 3288,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.8,
@@ -2957,6 +3080,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 139,
+      "m5plus_count": 1,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -3062,6 +3188,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 3840,
+      "m5plus_count": 89,
+      "m6plus_count": 10,
+      "candidate_etas_event_count": 1290,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.8,
@@ -3125,6 +3254,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 606,
+      "m5plus_count": 91,
+      "m6plus_count": 3,
+      "candidate_etas_event_count": 234,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.5,
@@ -3230,6 +3362,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 6,
+      "m5plus_count": 3,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -3335,6 +3470,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "110 to 120",
       "event_count_m3plus_depth_le_100km": 3,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -3440,6 +3578,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 6865,
+      "m5plus_count": 221,
+      "m6plus_count": 26,
+      "candidate_etas_event_count": 5888,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -3461,6 +3602,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 579,
+      "m5plus_count": 6,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 468,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -3482,6 +3626,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 780,
+      "m5plus_count": 55,
+      "m6plus_count": 7,
+      "candidate_etas_event_count": 483,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.9,
@@ -3551,6 +3698,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 259,
+      "m5plus_count": 3,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 218,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -3572,6 +3722,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 2465,
+      "m5plus_count": 50,
+      "m6plus_count": 6,
+      "candidate_etas_event_count": 2024,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -3593,6 +3746,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 9466,
+      "m5plus_count": 168,
+      "m6plus_count": 18,
+      "candidate_etas_event_count": 2898,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.7,
@@ -3650,6 +3806,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 138,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -3755,6 +3914,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 4046,
+      "m5plus_count": 99,
+      "m6plus_count": 9,
+      "candidate_etas_event_count": 1297,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.8,
@@ -3818,6 +3980,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 542,
+      "m5plus_count": 69,
+      "m6plus_count": 4,
+      "candidate_etas_event_count": 261,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 4.3,
@@ -3911,6 +4076,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 21,
+      "m5plus_count": 7,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4016,6 +4184,9 @@
       "latitude_band": "10 to 20",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 1,
+      "m5plus_count": 1,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4121,6 +4292,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "110 to 120",
       "event_count_m3plus_depth_le_100km": 1,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4226,6 +4400,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 3153,
+      "m5plus_count": 90,
+      "m6plus_count": 14,
+      "candidate_etas_event_count": 2682,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -4247,6 +4424,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 309,
+      "m5plus_count": 17,
+      "m6plus_count": 4,
+      "candidate_etas_event_count": 262,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -4268,6 +4448,9 @@
       "latitude_band": "20 to 30",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 458,
+      "m5plus_count": 45,
+      "m6plus_count": 5,
+      "candidate_etas_event_count": 302,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.9,
@@ -4337,6 +4520,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 73,
+      "m5plus_count": 2,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4442,6 +4628,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 3487,
+      "m5plus_count": 65,
+      "m6plus_count": 8,
+      "candidate_etas_event_count": 2936,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.1,
@@ -4463,6 +4652,9 @@
       "latitude_band": "30 to 40",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 2779,
+      "m5plus_count": 47,
+      "m6plus_count": 5,
+      "candidate_etas_event_count": 1254,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.5,
@@ -4508,6 +4700,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "120 to 130",
       "event_count_m3plus_depth_le_100km": 2,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4613,6 +4808,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "130 to 140",
       "event_count_m3plus_depth_le_100km": 60,
+      "m5plus_count": 0,
+      "m6plus_count": 0,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4718,6 +4916,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "140 to 150",
       "event_count_m3plus_depth_le_100km": 1412,
+      "m5plus_count": 34,
+      "m6plus_count": 6,
+      "candidate_etas_event_count": 923,
       "completeness": {
         "status": "screen_pass",
         "estimated_mc": 3.3,
@@ -4751,6 +4952,9 @@
       "latitude_band": "40 to 50",
       "longitude_band": "150 to 160",
       "event_count_m3plus_depth_le_100km": 278,
+      "m5plus_count": 22,
+      "m6plus_count": 1,
+      "candidate_etas_event_count": 0,
       "completeness": {
         "status": "no_candidate_passed",
         "estimated_mc": null,
@@ -4867,5 +5071,12 @@
     "4.4": 2,
     "4.5": 1
   },
+  "candidate_etas_event_count": 72044,
+  "m5plus_events_in_audited_shallow_catalog": 4570,
+  "m5plus_events_in_screen_pass_groups": 4223,
+  "m5plus_group_coverage_percent": 92.41,
+  "m6plus_events_in_audited_shallow_catalog": 542,
+  "m6plus_events_in_screen_pass_groups": 512,
+  "m6plus_group_coverage_percent": 94.46,
   "note": "これはETAS適用前のカタログ完全性スクリーニングです。KS近似p値は候補Mcを絞るための参考値で、正式な完全性判定ではありません。元カタログの下限がM3.0のため、候補Mcは3.1以上に限定しています。M3.0の完全性はこのデータだけでは証明できません。合格グループだけを使う場合も、空間・時間の選択バイアスを別途評価する必要があります。この結果を地震予測や静穏化判定に使用しません。"
 }
