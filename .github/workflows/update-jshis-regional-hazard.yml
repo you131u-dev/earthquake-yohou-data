@@ -1,0 +1,35 @@
+name: Update J-SHIS regional reference data
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 18 1 1 *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out data repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and validate J-SHIS data
+        run: python scripts/fetch_jshis_regional_hazard.py
+      - name: Commit updated data when changed
+        run: |
+          if git diff --quiet -- data/processed/jshis_regional_hazard.json; then
+            echo "J-SHIS reference data is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/jshis_regional_hazard.json
+          git commit -m "Update J-SHIS regional reference data"
+          git push
