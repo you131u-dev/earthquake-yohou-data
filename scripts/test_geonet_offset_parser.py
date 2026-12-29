@@ -39,25 +39,21 @@ def parse_offset_file(raw: bytes):
 
 
 def cumulative_xyz_correction(rows, station, observation_day):
-    """Return XYZ correction relative to GSI's 2003-09-01 zero baseline.
+    """Return the cumulative correction for one station and observation date.
 
-    The 0001/01/01 row is the initial offset. Corrections are applied from the
-    event day onward. All pre-baseline corrections are subtracted so that the
-    cumulative correction is zero at the baseline.
+    The 0001/01/01 row is the initial correction applied from the start of
+    the series. Subsequent rows are added on and after their event dates.
+    The GSI initial row is intended to cancel all pre-2003-09-01 offsets at
+    the baseline; it must not be subtracted a second time here.
     """
     selected = [r for r in rows if r["station"] == station]
-    total_before_baseline = [0.0, 0.0, 0.0]
-    total_through_observation = [0.0, 0.0, 0.0]
+    total = [0.0, 0.0, 0.0]
     for row in selected:
-        vector = (row["dx"], row["dy"], row["dz"])
         is_initial = row["day"] is None
-        if is_initial or row["day"] < BASELINE:
-            for i in range(3):
-                total_before_baseline[i] += vector[i]
-        if is_initial or (row["day"] is not None and row["day"] <= observation_day):
-            for i in range(3):
-                total_through_observation[i] += vector[i]
-    return tuple(total_through_observation[i] - total_before_baseline[i] for i in range(3))
+        if is_initial or row["day"] <= observation_day:
+            for i, key in enumerate(("dx", "dy", "dz")):
+                total[i] += row[key]
+    return tuple(total)
 
 
 class OffsetFileTests(unittest.TestCase):
@@ -78,6 +74,7 @@ class OffsetFileTests(unittest.TestCase):
             {"station": "950128", "day": None, "dx": -0.0058, "dy": 0.0023, "dz": 0.0075},
             {"station": "950128", "day": date(2003, 7, 18), "dx": 0.0058, "dy": -0.0023, "dz": -0.0075},
         ]
+        self.assertEqual(cumulative_xyz_correction(rows, "950128", date(2003, 7, 17)), (-0.0058, 0.0023, 0.0075))
         self.assertEqual(cumulative_xyz_correction(rows, "950128", BASELINE), (0.0, 0.0, 0.0))
         self.assertEqual(cumulative_xyz_correction(rows, "950128", date(2004, 1, 1)), (0.0, 0.0, 0.0))
 
