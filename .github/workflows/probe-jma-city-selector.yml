@@ -18,3 +18,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/probe_jma_city_selector.py
+
+# selector data probe refreshed
