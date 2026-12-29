@@ -40,7 +40,6 @@ def fetch_point(point: dict, opener=urlopen) -> dict:
     query = urlencode({
         "position": f"{point['longitude']},{point['latitude']}",
         "epsg": "4326",
-        "attr": ",".join(ATTRIBUTES),
     })
     url = f"{API_ROOT}?{query}"
     request = Request(url, headers={"User-Agent": "EarthquakeYohouLab/1.0 (public-data research)"})
@@ -67,7 +66,12 @@ def fetch_point(point: dict, opener=urlopen) -> dict:
                 "meshcode": properties.get("meshcode"),
                 "probabilities": values,
             }
-        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, TypeError) as exc:
+        except HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            last_error = RuntimeError(f"HTTP {exc.code}: {body[:500]}")
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+        except (URLError, TimeoutError, ValueError, KeyError, TypeError) as exc:
             last_error = exc
             if attempt < 2:
                 time.sleep(2 ** attempt)
