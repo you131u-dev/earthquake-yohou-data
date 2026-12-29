@@ -19,7 +19,7 @@ MAIN = urljoin(BASE, "pos_main.php")
 STATION_LIST = urljoin(BASE, "observation_code.php")
 OFFSET_URL = "https://mekira.gsi.go.jp/JAPANESE/corrf5_1o.dat"
 TARGET = "020862"
-EVENT = date(2020, 11, 24)
+EVENT = date(2022, 10, 19)
 WINDOW = 10
 EXCLUDE = 1
 REFERENCE_COUNT = 25
@@ -118,7 +118,7 @@ def med_xyz(values, days):
     result=[]
     for axis in range(3):
         x=[values[d][axis] for d in days if d in values]
-        if len(x)<8: raise RuntimeError(f"insufficient samples {len(x)}")
+        if len(x)<8: raise RuntimeError(f"insufficient samples {len(x)}; expected at least 8")
         result.append(median(x))
     return tuple(result)
 
