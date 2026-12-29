@@ -1,6 +1,8 @@
 name: Update J-SHIS regional reference data
 
 on:
+  push:
+    branches: [feat/jshis-regional-hazard-baseline]
   workflow_dispatch:
   schedule:
     - cron: "30 18 1 1 *"
