@@ -21,6 +21,13 @@ MIN_EVENT, MAX_EVENT = date(2018,1,1), date(2024,12,31)
 TARGETS=[("関東","171222"),("中国","021030"),("九州","021062"),("沖縄","021096")]
 opener=build_opener(HTTPCookieProcessor(CookieJar()))
 
+class LinkParser(HTMLParser):
+    def __init__(self): super().__init__(); self.links=[]
+    def handle_starttag(self,t,a):
+        if t=="a":
+            href=dict(a).get("href")
+            if href: self.links.append(href)
+
 class TableParser(HTMLParser):
     def __init__(self): super().__init__(); self.rows=[]; self.row=None; self.cell=None
     def handle_starttag(self,t,a):
