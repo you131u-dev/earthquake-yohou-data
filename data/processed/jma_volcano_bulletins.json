@@ -1,0 +1,1757 @@
+{
+  "schema_version": 1,
+  "source": "気象庁防災情報XML・地震火山情報（長期フィード）",
+  "source_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
+  "guide_url": "https://xml.kishou.go.jp/xmlpull",
+  "generated_at": "2026-12-29T12:12:45+00:00",
+  "feed_retention_note": "長期フィードは毎時更新され、数日間の電文を掲載。",
+  "interpretation": "火山関連の発表タイトルを抽出した一覧。該当発表がないことは火山活動がないことを意味しない。地域を特定できない発表はregion=null。",
+  "entries": [
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229110031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229110035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229110040_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229110043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229110047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "噴火に関する火山観測報",
+      "updated": "2026-12-29T09:54:02Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229095402_0_VFVO52_400000.xml",
+      "region": null
+    },
+    {
+      "title": "噴火に関する火山観測報",
+      "updated": "2026-12-29T09:44:22Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229094423_0_VFVO52_400000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229080045_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229080034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229080042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229080030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229080038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229020031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229020035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229020043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-29T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261229020047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228230030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228230039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228230042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228230035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228200043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228200047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228200031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228200035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228170034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228170038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228170042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228140043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228140047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228140030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228140039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228110030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228110035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228110039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228110046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228110042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228080046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228080031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228080035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228080039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228080043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-28T07:00:42Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228070042_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228050034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228020031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228020035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228020043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-28T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261228020047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227200046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227200035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227170034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227170038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227170042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227140046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227140039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227140042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227140030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227110031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227110035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227110039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227110043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227110047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227080040_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227080043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227080031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227080035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227080047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227050043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227050047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227020043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227020047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227020031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227020035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226230030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226230035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226230039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226230043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226200046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226200035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226170035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226170039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226170043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226140031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226140040_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226140043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226140047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226110035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226110039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226110042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226110046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226110030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226080042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226080046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226080030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226080035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226080039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226050031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226020034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226020042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226020046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-26T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261226020030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225230039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225230043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225230031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225230035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225230047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225200046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225200034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225170039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225170043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225170047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225170031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225170035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225140042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225140046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225140030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225140039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225110046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225110031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225110035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225110039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225110043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225080034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225080045_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225080038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225080042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225080030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:04:15Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070416_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:03:21Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070321_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:02:28Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070228_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:01:35Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070136_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:00:39Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070039_0_VFVO51_400000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:00:09Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070009_0_VFVO51_010000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:00:07Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070007_0_VFVO51_016000.xml",
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2026-12-25T07:00:03Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070003_0_VFVO51_016000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225020042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225020047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225020030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225020038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-25T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225020034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224230034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224230038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224230042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224230030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224200034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224200046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224170034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224170038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224170042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224140046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224140031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224140039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224140043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224110030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224110034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224110039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224110043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224110046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224080030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224080035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224080039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224080042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224080046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224020035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224020046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224020043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-24T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261224020030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223230043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223230039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223230035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223230031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223200034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223200038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223200045_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223170035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223170042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223170039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223140047_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223140031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223140043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223140039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223110042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223110046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223110034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223110038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T11:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223110030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223080039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223080035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223080046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223080031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T08:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223080043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223050035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223050030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223050042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223050046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T05:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223050039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223020030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223020035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223020039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223020043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-23T02:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261223020046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222230034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222230038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222230030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222230046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222230042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222200039_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222200042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222200046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222200030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T20:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222200035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222170038_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222170042_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222170034_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222170030_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T17:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222170046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222140035_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222140043_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222140046_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222140031_0_VFVO53_010000.xml",
+      "region": null
+    },
+    {
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-22T14:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261222140039_0_VFVO53_010000.xml",
+      "region": null
+    }
+  ]
+}
