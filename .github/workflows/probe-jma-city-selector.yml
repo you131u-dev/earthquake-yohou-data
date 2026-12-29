@@ -22,3 +22,5 @@ jobs:
 # selector data probe refreshed
 
 # run city-level query probe
+
+# retry with independent prefecture selector
