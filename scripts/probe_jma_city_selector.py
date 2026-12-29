@@ -31,13 +31,12 @@ import json, urllib.parse
 from datetime import date, timedelta
 from urllib.request import Request, urlopen
 city_data=json.loads(get(urljoin(BASE,"js/city.json")))
-for term,pref in [("札幌豊平区","10"),("釧路市","10"),("青葉区","22"),("新宿区","35"),("北区","52"),("那覇市","80")]:
+for term,pref in [("札幌豊平区","99"),("釧路市","99"),("青葉区","99"),("新宿区","99"),("北区","99"),("那覇市","99")]:
     matches=[item for item in city_data if term in item["name"]]
     print("CITY_MATCH",term,matches[:8])
     if not matches: continue
     item=matches[0]
     code=item["code"]
-    pref=code[:2]
     end=date(2026,12,27)
     start=end-timedelta(days=3652)
     fields=[
