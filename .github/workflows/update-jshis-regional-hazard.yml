@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "30 18 1 1 *"
 
+# Serialize workflows that commit generated files to the same main branch.
+concurrency:
+  group: data-repo-main-writes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
