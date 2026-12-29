@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "rules_version": 1,
+  "generated_at": "2026-12-29T23:19:05.959886Z",
+  "source": "Bluesky public search aggregates + JMA catalog analysis",
+  "sns_generated_at": "2026-12-29T23:18:46.312232Z",
+  "analysis_period": {
+    "start": "2015-01-01",
+    "end": "2024-12-31"
+  },
+  "topic_count": 5,
+  "evidence_available_count": 1,
+  "topics": [
+    {
+      "id": "groundwater",
+      "title": "地下水・井戸水",
+      "post_count": 10,
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
+      "page_url": "rumor-groundwater.html",
+      "content_status": "needs_observation",
+      "status_label": "追加観測データが必要",
+      "summary": "井戸ごとの水位・水温・水質を継続測定した観測データが必要です。",
+      "required_data": "井戸の位置、連続水位・水温記録、揚水や降雨の記録",
+      "method": "降雨・揚水・季節変動を考慮し、観測変化と地震記録を比較します。",
+      "limitation": "JMA地震記録だけでは地下水の変化を確認できません。",
+      "evidence": null
+    },
+    {
+      "id": "rumbling",
+      "title": "地鳴り・異臭",
+      "post_count": 5,
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
+      "page_url": "rumor-ground-noise-odor.html",
+      "content_status": "needs_observation",
+      "status_label": "追加観測データが必要",
+      "summary": "地鳴りと異臭は別の現象です。音響・環境観測と地点情報が必要です。",
+      "required_data": "録音・音響計測、臭気・大気観測、発生時刻と地点",
+      "method": "現象ごとに分け、観測機器の記録と地震の時刻・距離を照合します。",
+      "limitation": "JMA地震記録だけでは音や臭いの有無を確認できません。",
+      "evidence": null
+    },
+    {
+      "id": "animals",
+      "title": "動物の異常行動",
+      "post_count": 1,
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%8B%95%E7%89%A9%20lang%3Aja",
+      "page_url": "rumor-animal-behavior.html",
+      "content_status": "needs_observation",
+      "status_label": "追加観測データが必要",
+      "summary": "動物の種類・行動・観察時刻・場所を継続記録したデータが必要です。",
+      "required_data": "観察ログ、通常時の基準、観察地点、観察者数",
+      "method": "通常時との行動頻度を比較し、地震記録との時間・距離関係を検証します。",
+      "limitation": "SNSの体験談だけでは通常時の頻度や報告されなかった事例が分かりません。",
+      "evidence": null
+    },
+    {
+      "id": "quiet",
+      "title": "地震前の静けさ",
+      "post_count": 1,
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
+      "page_url": "rumor-quiescence.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの結果あり",
+      "summary": "場所・期間・対象マグニチュードを決めれば、JMA記録の地震回数を比較できます。",
+      "required_data": "具体的な地域、静かだった期間、比較する通常期間",
+      "method": "観測網・データ欠損を確認し、同じ地域・規模条件で前期間と比較します。",
+      "limitation": "SNS集計には場所と期間がなく、この投稿件数だけでは検証できません。",
+      "evidence": {
+        "kind": "quiescence",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "case_rate": 0.3073,
+        "control_rate": 0.3017,
+        "difference_percentage_points": 0.56,
+        "difference_ci95": [
+          -0.0216,
+          0.033
+        ],
+        "matched_cases": 1113,
+        "summary": "減少割合の差は95%区間が0をまたいでおり、明確な差は確認できません。",
+        "limitation": "2015〜2024年の短期比較です。地域・観測条件の違いを完全には補正しておらず、予知や将来確率を示しません。"
+      }
+    },
+    {
+      "id": "electromagnetic",
+      "title": "電磁波・電波異常",
+      "post_count": 1,
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9B%BB%E7%A3%81%E6%B3%A2%20lang%3Aja",
+      "page_url": null,
+      "content_status": "needs_observation",
+      "status_label": "追加観測データが必要",
+      "summary": "測定機器・周波数・観測地点を固定した電磁環境データが必要です。",
+      "required_data": "連続した磁場・電波観測値、機器校正、観測地点",
+      "method": "機器由来や気象・通信要因を除外し、事前定義した異常値と地震記録を比較します。",
+      "limitation": "SNSの受信不良や体感談は電磁波の測定値ではありません。",
+      "evidence": null
+    }
+  ],
+  "notes": [
+    "SNS投稿件数は噂候補を見つけるための参考値で、地震活動・前兆・世論を示しません。",
+    "結果があるテーマも過去データの探索的分析であり、地震予知や将来確率を示しません。",
+    "追加観測が必要なテーマは、地震カタログだけで結論を作りません。",
+    "このカタログは定義済みテーマのみを生成し、未知の噂を自動で事実認定しません。"
+  ]
+}
