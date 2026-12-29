@@ -31,7 +31,7 @@ import json, urllib.parse
 from datetime import date, timedelta
 from urllib.request import Request, urlopen
 city_data=json.loads(get(urljoin(BASE,"js/city.json")))
-for term in ["札幌豊平区","釧路市","仙台市青葉区","東京都新宿区","大阪市北区","那覇市"]:
+for term,pref in [("札幌豊平区","10"),("釧路市","10"),("青葉区","22"),("新宿区","35"),("北区","52"),("那覇市","80")]:
     matches=[item for item in city_data if term in item["name"]]
     print("CITY_MATCH",term,matches[:8])
     if not matches: continue
