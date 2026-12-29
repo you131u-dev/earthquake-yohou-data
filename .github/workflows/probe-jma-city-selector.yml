@@ -24,3 +24,5 @@ jobs:
 # run city-level query probe
 
 # retry with independent prefecture selector
+
+# verify city-only search filter
