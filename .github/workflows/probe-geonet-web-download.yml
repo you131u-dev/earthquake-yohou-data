@@ -27,3 +27,4 @@ jobs:
       - run: python scripts/validate_geonet_multibaseline.py
       - run: python scripts/validate_geonet_regional_multibaseline.py
       - run: python scripts/probe_geonet_regional_alternatives.py
+      - run: python scripts/validate_geonet_alternative_regions.py
