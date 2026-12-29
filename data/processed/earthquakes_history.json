@@ -1,5 +1,24 @@
 [
   {
+    "event_id": "20261229174338",
+    "origin_time": "2026-12-29T17:43:00+09:00",
+    "latest_report_time": "2026-12-29T17:46:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "静岡県中部",
+    "hypocenter": {
+      "latitude": 35.1,
+      "longitude": 138.3,
+      "depth_km": 30.0
+    },
+    "magnitude": 3.2,
+    "magnitude_text": "3.2",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20261229163042",
     "origin_time": "2026-12-29T16:30:00+09:00",
     "latest_report_time": "2026-12-29T16:33:00+09:00",
