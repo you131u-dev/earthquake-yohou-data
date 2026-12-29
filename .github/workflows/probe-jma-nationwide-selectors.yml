@@ -1,0 +1,23 @@
+name: Probe JMA nationwide selector metadata
+
+on:
+  push:
+    branches: [feature/jma-prefecture-history]
+    paths:
+      - "scripts/probe_jma_nationwide_selectors.py"
+      - ".github/workflows/probe-jma-nationwide-selectors.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/probe_jma_nationwide_selectors.py
