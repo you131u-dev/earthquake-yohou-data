@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/fetch_jma_prefecture_intensity_history.py"
       - "tests/test_jma_prefecture_intensity_history.py"
+      - "tests/__init__.py"
       - ".github/workflows/update-jma-prefecture-intensity-history.yml"
   workflow_dispatch:
 
