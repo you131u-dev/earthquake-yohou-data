@@ -1,0 +1,60 @@
+name: Update JMA municipality intensity history
+
+on:
+  schedule:
+    - cron: "17 19 * * 0"
+  push:
+    branches: [feature/jma-city-intensity-history]
+    paths:
+      - "scripts/fetch_jma_city_intensity_history.py"
+      - "tests/test_jma_city_intensity_history.py"
+      - ".github/workflows/update-jma-city-intensity-history.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: jma-city-history-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run city-history tests
+        run: python -m unittest discover -s tests -p 'test_jma_city_intensity_history.py' -v
+      - name: Fetch JMA city-level observations
+        run: python scripts/fetch_jma_city_intensity_history.py
+      - name: Validate coverage and commit
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("data/processed/jma_city_intensity_history.json").read_text())
+          assert data["city_count"] >= 500
+          assert len(data["cities"]) == data["city_count"]
+          codes=[city["code"] for city in data["cities"]]
+          assert len(codes) == len(set(codes))
+          for city in data["cities"]:
+              five=city["periods"]["5y"]
+              ten=city["periods"]["10y"]
+              assert ten["event_count"] >= five["event_count"], city["name"]
+              assert len(five["events"]) == five["event_count"]
+              assert len(ten["events"]) == ten["event_count"]
+          print(f"Validated {data['city_count']} municipalities, all 5y/10y counts.")
+          PY
+          if [ -z "$(git status --porcelain -- data/processed/jma_city_intensity_history.json)" ]; then
+            echo "JMA city-level history unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/jma_city_intensity_history.json
+          git commit -m "Update JMA city-level intensity history"
+          git push
