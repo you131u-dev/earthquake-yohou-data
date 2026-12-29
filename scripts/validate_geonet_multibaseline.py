@@ -61,7 +61,7 @@ def mesh_center(mesh):
     lat=p*(2/3) + r*(5/60) + u*(0.5/60)
     lon=100+q + t*(7.5/60) + v*(0.75/60)
     # center of the 3rd mesh cell
-    return lat + (0.5/60/10)/2, lon + (0.75/60/10)/2
+    return lat + (0.5/60)/2, lon + (0.75/60)/2
 
 def distance_km(a,b):
     lat1,lon1=map(math.radians,a); lat2,lon2=map(math.radians,b)
