@@ -51,3 +51,18 @@ for station,year in tests:
  print("SAMPLE",station,year,"status",status,"type",h.get("Content-Type"),"bytes",len(data),"filename",h.get("Content-Disposition"),"data_rows",len(data_lines),"header",repr(decoded[:230]))
  if len(data)<100 or "ID           "+station not in decoded[:1000]:
   raise SystemExit("Unexpected/non-coordinate file for "+station+" "+year)
+
+# Official F5.1 offset-correction file: inspect only; do not apply until format is understood.
+offset_url="https://mekira.gsi.go.jp/JAPANESE/corrf5_1o.dat"
+try:
+ status,h,offset=get(offset_url)
+ print("OFFSET_STATUS",status)
+ print("OFFSET_TYPE",h.get("Content-Type"))
+ print("OFFSET_DISPOSITION",h.get("Content-Disposition"))
+ print("OFFSET_BYTES",len(offset))
+ print("OFFSET_HEAD",repr(offset[:1600]))
+ if len(offset)<100 or b"<html" in offset[:200].lower():
+  raise SystemExit("Offset correction endpoint did not return a data file")
+except Exception as e:
+ print("OFFSET_ERROR",repr(e))
+ raise
