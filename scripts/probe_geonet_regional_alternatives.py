@@ -86,8 +86,8 @@ def main():
             if km<=100: ranked.append((km,sid,item))
         ranked.sort(key=lambda x:x[0])
         eligible=[]
-        for km,sid,item in ranked[:30]:
-            years=sorted({d.year for d in offsets[sid]},reverse=True)
+        for km,sid,item in ranked[:15]:
+            years=sorted({d.year for d in offsets[sid] if d.year >= 2020},reverse=True)
             found=None
             for year in years:
                 try:
@@ -120,6 +120,6 @@ def main():
                 eligible.append((km,sid,item["name"],found.isoformat()))
                 print("ALTERNATIVE_ELIGIBLE",region,"station",sid,item["name"],"distance_km",round(km,2),"event",found.isoformat())
                 if len(eligible)>=5: break
-        print("ALTERNATIVE_REGION_SUMMARY",region,"candidates_checked",min(len(ranked),30),"eligible",len(eligible))
+        print("ALTERNATIVE_REGION_SUMMARY",region,"candidates_checked",min(len(ranked),15),"eligible",len(eligible))
         if not eligible: print("ALTERNATIVE_NONE",region)
 if __name__=="__main__": main()
