@@ -1,8 +1,6 @@
 name: Probe GEONET public web download
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [investigate/geonet-offset-sign-and-windows]
   workflow_dispatch:
