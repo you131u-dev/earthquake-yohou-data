@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import re
 import time
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -16,6 +18,10 @@ API_URL = BASE_URL + "api/"
 CITY_CATALOG_URL = BASE_URL + "js/city.json"
 SOURCE_URL = BASE_URL + "index.html"
 OUTPUT = Path("data/processed/jma_city_intensity_history.json")
+REQUEST_INTERVAL_SECONDS = 0.5
+_request_pacer_lock = threading.Lock()
+_next_request_at = 0.0
+
 INTENSITY_RANK = {
     "震度５弱": 5, "震度５強": 6, "震度６弱": 7,
     "震度６強": 8, "震度７": 9,
@@ -30,10 +36,16 @@ def request_bytes(url: str, data: bytes | None = None, retries: int = 3) -> byte
     headers = {"User-Agent": "EarthquakeYohouLab/1.0 (public-data research)"}
     if data is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded"
+    global _next_request_at
     request = urllib.request.Request(url, data=data, headers=headers)
     last_error = None
     for attempt in range(retries):
         try:
+            with _request_pacer_lock:
+                wait = _next_request_at - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                _next_request_at = time.monotonic() + REQUEST_INTERVAL_SECONDS
             with urllib.request.urlopen(request, timeout=90) as response:
                 return response.read()
         except (urllib.error.URLError, TimeoutError) as error:
@@ -143,7 +155,7 @@ def build_dataset(
     today: date | None = None,
     cities: list[dict] | None = None,
     fetcher=fetch_city_events,
-    delay_seconds: float = 0.15,
+    max_workers: int = 4,
 ) -> dict:
     today = today or date.today()
     data_through = today - timedelta(days=2)
@@ -151,21 +163,30 @@ def build_dataset(
     cities = cities if cities is not None else load_city_catalog()
     if not cities:
         raise RuntimeError("No JMA city selectors available")
-    records = []
-    for index, city in enumerate(cities):
-        events = fetcher(city["code"], start_10y, data_through)
-        records.append({
-            "code": city["code"],
-            "name": city["name"],
-            "periods": {
-                "5y": period_record(events, start_5y, data_through),
-                "10y": period_record(events, start_10y, data_through),
-            },
-        })
-        if (index + 1) % 100 == 0 or index + 1 == len(cities):
-            print(f"Processed {index + 1}/{len(cities)} municipalities", flush=True)
-        if index + 1 < len(cities) and delay_seconds:
-            time.sleep(delay_seconds)
+    if max_workers < 1 or max_workers > 8:
+        raise ValueError("max_workers must be between 1 and 8")
+    records = [None] * len(cities)
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {
+            executor.submit(fetcher, city["code"], start_10y, data_through): index
+            for index, city in enumerate(cities)
+        }
+        completed = 0
+        for future in as_completed(futures):
+            index = futures[future]
+            city = cities[index]
+            events = future.result()
+            records[index] = {
+                "code": city["code"],
+                "name": city["name"],
+                "periods": {
+                    "5y": period_record(events, start_5y, data_through),
+                    "10y": period_record(events, start_10y, data_through),
+                },
+            }
+            completed += 1
+            if completed % 100 == 0 or completed == len(cities):
+                print(f"Processed {completed}/{len(cities)} municipalities", flush=True)
     return {
         "schema_version": 1,
         "source": "気象庁・震度データベース検索",
