@@ -38,6 +38,11 @@ def parse_offset_file(raw: bytes):
     return rows
 
 
+def apply_xyz_correction(raw_step, correction):
+    """Apply the F5.1 correction-file vector to a raw coordinate step."""
+    return tuple(a + b for a, b in zip(raw_step, correction))
+
+
 def cumulative_xyz_correction(rows, station, observation_day):
     """Return the cumulative correction for one station and observation date.
 
@@ -77,6 +82,14 @@ class OffsetFileTests(unittest.TestCase):
         self.assertEqual(cumulative_xyz_correction(rows, "950128", date(2003, 7, 17)), (-0.0058, 0.0023, 0.0075))
         self.assertEqual(cumulative_xyz_correction(rows, "950128", BASELINE), (0.0, 0.0, 0.0))
         self.assertEqual(cumulative_xyz_correction(rows, "950128", date(2004, 1, 1)), (0.0, 0.0, 0.0))
+
+    def test_file_values_are_added_as_corrections_not_subtracted(self):
+        raw_step = (0.0123, -0.00625, -0.0174)
+        correction = (-0.0032, 0.0035, 0.0103)
+        actual = apply_xyz_correction(raw_step, correction)
+        expected = (0.0091, -0.00275, -0.0071)
+        for got, want in zip(actual, expected):
+            self.assertAlmostEqual(got, want, places=10)
 
     def test_postbaseline_corrections_accumulate_and_are_station_specific(self):
         rows = [
