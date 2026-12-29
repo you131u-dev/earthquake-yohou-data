@@ -1,6 +1,8 @@
 name: Update JMA volcano bulletins
 
 on:
+  push:
+    branches: [fix/jma-volcano-bulletin-content-filter]
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
