@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "source": "気象庁・震度データベース検索",
+  "source_url": "https://www.data.jma.go.jp/eqdb/data/shindo/index.html",
+  "generated_at_utc": "2026-12-29T13:58:28+00:00",
+  "data_through": "2026-12-27",
+  "criteria": {
+    "prefecture": "北海道",
+    "city": "札幌市",
+    "wards": [
+      "札幌中央区",
+      "札幌北区",
+      "札幌東区",
+      "札幌白石区",
+      "札幌豊平区",
+      "札幌南区",
+      "札幌西区",
+      "札幌厚別区",
+      "札幌手稲区",
+      "札幌清田区"
+    ],
+    "city_codes": [
+      "10100",
+      "10101",
+      "10102",
+      "10103",
+      "10104",
+      "10105",
+      "10106",
+      "10107",
+      "10108",
+      "10110"
+    ],
+    "intensity": "震度５弱以上",
+    "counting_rule": "同一地震は札幌市内の複数観測点で記録されても1回として数える。",
+    "coverage_note": "気象庁データベースに登録された札幌市内の観測点を対象。観測点の新設・移設・廃止や過去の記録整備の影響を受ける。"
+  },
+  "periods": {
+    "5y": {
+      "start": "2021-12-27",
+      "end": "2026-12-27",
+      "event_count": 0,
+      "events": []
+    },
+    "10y": {
+      "start": "2016-12-27",
+      "end": "2026-12-27",
+      "event_count": 2,
+      "events": [
+        {
+          "event_id": "20190221212240",
+          "observed_at": "2019/02/21 21:22:40.4",
+          "epicenter": "胆振地方中東部",
+          "magnitude": "5.8",
+          "max_intensity_in_selected_area": "震度５弱",
+          "national_max_intensity": "震度６弱"
+        },
+        {
+          "event_id": "20180906030759",
+          "observed_at": "2018/09/06 03:07:59.3",
+          "epicenter": "胆振地方中東部",
+          "magnitude": "6.7",
+          "max_intensity_in_selected_area": "震度６弱",
+          "national_max_intensity": "震度７"
+        }
+      ]
+    }
+  },
+  "reference_station": {
+    "name": "札幌豊平区月寒東＊",
+    "station_code": "1010440",
+    "period": {
+      "start": "2016-12-27",
+      "end": "2026-12-27",
+      "event_count": 1,
+      "events": [
+        {
+          "event_id": "20180906030759",
+          "observed_at": "2018/09/06 03:07:59.3",
+          "epicenter": "胆振地方中東部",
+          "magnitude": "6.7",
+          "max_intensity_in_selected_area": "震度５弱",
+          "national_max_intensity": "震度７"
+        }
+      ]
+    }
+  },
+  "interpretation": "過去に観測された回数であり、将来の発生確率・予測ではない。過去5年・10年の回数が0回でも、今後揺れないことを意味しない。"
+}
