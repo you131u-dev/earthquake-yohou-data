@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "気象庁・震度データベース検索",
   "source_url": "https://www.data.jma.go.jp/eqdb/data/shindo/index.html",
-  "generated_at_utc": "2026-12-29T13:58:28+00:00",
+  "generated_at_utc": "2026-12-29T19:14:19+00:00",
   "data_through": "2026-12-27",
   "criteria": {
     "prefecture": "北海道",
