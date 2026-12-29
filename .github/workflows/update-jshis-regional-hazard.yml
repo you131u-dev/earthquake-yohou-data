@@ -24,7 +24,7 @@ jobs:
         run: python scripts/fetch_jshis_regional_hazard.py
       - name: Commit updated data when changed
         run: |
-          if git diff --quiet -- data/processed/jshis_regional_hazard.json; then
+          if [ -z "$(git status --porcelain -- data/processed/jshis_regional_hazard.json)" ]; then
             echo "J-SHIS reference data is unchanged."
             exit 0
           fi
