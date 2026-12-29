@@ -2,16 +2,16 @@
   "schema_version": 2,
   "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2026-12-28T22:44:29.167997Z",
+  "generated_at": "2026-12-29T19:17:39.535348Z",
   "window_days": 7,
   "topics": [
     {
       "id": "groundwater",
       "label": "地下水・井戸水",
-      "post_count": 7,
+      "post_count": 10,
       "capped": false,
       "first_seen": "2026-12-24T00:40:14.249000Z",
-      "last_seen": "2026-12-28T15:01:54.145000Z",
+      "last_seen": "2026-12-29T08:21:01.647000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "assessment": {
         "status": "external_data",
@@ -25,10 +25,10 @@
     {
       "id": "rumbling",
       "label": "地鳴り・異臭",
-      "post_count": 4,
+      "post_count": 5,
       "capped": false,
       "first_seen": "2026-12-24T21:39:21.642000Z",
-      "last_seen": "2026-12-28T03:04:10.547000Z",
+      "last_seen": "2026-12-29T00:39:50.852000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
       "assessment": {
         "status": "external_data",
@@ -54,6 +54,40 @@
         "required_data": "観察ログ、通常時の基準、観察地点、観察者数",
         "method": "通常時との行動頻度を比較し、地震記録との時間・距離関係を検証します。",
         "limitation": "SNSの体験談だけでは通常時の頻度や報告されなかった事例が分かりません。"
+      }
+    },
+    {
+      "id": "quiet",
+      "label": "地震前の静けさ",
+      "post_count": 1,
+      "capped": false,
+      "first_seen": "2026-12-28T23:24:55.945000Z",
+      "last_seen": "2026-12-28T23:24:55.945000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
+      "assessment": {
+        "status": "conditional_jma",
+        "status_label": "条件付きで検証可",
+        "summary": "場所・期間・対象マグニチュードを決めれば、JMA記録の地震回数を比較できます。",
+        "required_data": "具体的な地域、静かだった期間、比較する通常期間",
+        "method": "観測網・データ欠損を確認し、同じ地域・規模条件で前期間と比較します。",
+        "limitation": "SNS集計には場所と期間がなく、この投稿件数だけでは検証できません。"
+      }
+    },
+    {
+      "id": "electromagnetic",
+      "label": "電磁波・電波異常",
+      "post_count": 1,
+      "capped": false,
+      "first_seen": "2026-12-29T12:07:32.441000Z",
+      "last_seen": "2026-12-29T12:07:32.441000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9B%BB%E7%A3%81%E6%B3%A2%20lang%3Aja",
+      "assessment": {
+        "status": "external_data",
+        "status_label": "別データが必要",
+        "summary": "測定機器・周波数・観測地点を固定した電磁環境データが必要です。",
+        "required_data": "連続した磁場・電波観測値、機器校正、観測地点",
+        "method": "機器由来や気象・通信要因を除外し、事前定義した異常値と地震記録を比較します。",
+        "limitation": "SNSの受信不良や体感談は電磁波の測定値ではありません。"
       }
     }
   ],
