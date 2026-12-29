@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
-import re
 
 class Probe(HTMLParser):
     def __init__(self):
@@ -15,7 +14,7 @@ class Probe(HTMLParser):
         elif tag=="select" and self.form is not None:
             self.select={"tag":"select","name":a.get("name"),"options":[]}; self.form["fields"].append(self.select)
         elif tag=="option" and self.select is not None:
-            self.select["options"].append({"value":a.get("value"),"text":""})
+            self.select["options"].append(a.get("value"))
         elif tag=="button" and self.form is not None:
             self.form["fields"].append({"tag":"button","type":a.get("type"),"name":a.get("name"),"id":a.get("id")})
         elif tag=="script" and a.get("src"): self.scripts.append(a["src"])
@@ -34,14 +33,15 @@ for url in ("https://terras.gsi.go.jp/pos_main.php","https://mekira.gsi.go.jp/in
         summary=[]
         for field in form["fields"]:
             if field["tag"]=="select":
-                opts=field["options"]
-                summary.append({"select":field["name"],"count":len(opts),"first":opts[:5]})
+                vals=field["options"]
+                summary.append({"select":field["name"],"count":len(vals),"first":vals[:5]})
             else: summary.append(field)
         print("FORM",form["action"],form["method"],summary)
     print("SCRIPTS",p.scripts)
     if "mekira.gsi.go.jp" in url:
         js=get("https://mekira.gsi.go.jp/js/app.js")
-        print("APP_JS_BYTES",len(js))
-        for line in js.splitlines():
-            if re.search(r"ajax|download|\.txt|\.kml|\.php|\.zip|fetch\(",line,re.I):
-                print("JS",line[:400])
+        lines=js.splitlines()
+        for key in ("ajax_stations","ajax_vectors","ajax_coordinate","ajax_baseline","AJAX_BASE_URL","downloadCoordinateTransformationVectors","_download ="):
+            for idx,line in enumerate(lines):
+                if key in line:
+                    print("JS_CONTEXT",key,"\\n".join(lines[max(0,idx-2):min(len(lines),idx+12)])[:2200])
