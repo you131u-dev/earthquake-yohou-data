@@ -5,6 +5,10 @@ on:
     branches: [investigate/geonet-offset-sign-and-windows]
   workflow_dispatch:
 
+concurrency:
+  group: geonet-investigation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
