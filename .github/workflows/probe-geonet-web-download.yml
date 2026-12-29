@@ -21,3 +21,4 @@ jobs:
       - run: python scripts/compare_geonet_corrected_series.py
       - run: python scripts/probe_geonet_nationwide_access.py
       - run: python scripts/validate_geonet_multibaseline.py
+      - run: python scripts/validate_geonet_regional_multibaseline.py
