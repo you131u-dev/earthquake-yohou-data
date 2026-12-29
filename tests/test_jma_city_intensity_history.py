@@ -45,7 +45,7 @@ class JMACityIntensityHistoryTests(unittest.TestCase):
             today=date(2026, 12, 29),
             cities=[{"code": "10104", "name": "札幌豊平区"},
                     {"code": "22200", "name": "仙台青葉区"}],
-            fetcher=fake_fetcher, delay_seconds=0,
+            fetcher=fake_fetcher, max_workers=2,
         )
         self.assertEqual(data["city_count"], 2)
         self.assertEqual(data["cities"][0]["periods"]["10y"]["event_count"], 1)
