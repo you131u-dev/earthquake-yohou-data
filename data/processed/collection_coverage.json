@@ -1,1 +1,1 @@
-{"timezone":"Asia/Tokyo","expected_runs_per_day":48,"minimum_runs_for_coverage":36,"days":[{"date":"2026-12-29","successful_runs":11,"first_success_at":"2026-12-29T00:37:45.747548+09:00","last_success_at":"2026-12-29T10:12:03.688654+09:00"}]}
+{"timezone":"Asia/Tokyo","expected_runs_per_day":48,"minimum_runs_for_coverage":36,"days":[{"date":"2026-12-29","successful_runs":12,"first_success_at":"2026-12-29T00:37:45.747548+09:00","last_success_at":"2026-12-29T12:14:48.759353+09:00"}]}
