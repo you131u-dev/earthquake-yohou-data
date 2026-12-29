@@ -5,6 +5,11 @@ on:
     - cron: "17 */3 * * *"
   workflow_dispatch:
 
+# Serialize workflows that commit generated files to the same main branch.
+concurrency:
+  group: data-repo-main-writes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
