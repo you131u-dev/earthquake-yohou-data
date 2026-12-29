@@ -88,10 +88,9 @@ class OffsetFileTests(unittest.TestCase):
             cumulative_xyz_correction(rows, "020862", date(2015, 1, 1)),
             (-0.0032, 0.0035, 0.0103),
         )
-        self.assertEqual(
-            cumulative_xyz_correction(rows, "020862", date(2021, 1, 1)),
-            (-0.0095, 0.0053, 0.018),
-        )
+        actual = cumulative_xyz_correction(rows, "020862", date(2021, 1, 1))
+        for got, expected in zip(actual, (-0.0095, 0.0053, 0.018)):
+            self.assertAlmostEqual(got, expected, places=10)
         self.assertEqual(
             cumulative_xyz_correction(rows, "020862", date(2011, 1, 1)),
             (0.0, 0.0, 0.0),
