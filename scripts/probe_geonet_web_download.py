@@ -2,14 +2,14 @@
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 
-URL = "https://terras.gsi.go.jp/pos_main.php"
-
 class Probe(HTMLParser):
     def __init__(self):
         super().__init__()
         self.in_select = None
         self.forms = []
         self.selects = []
+        self.inputs = []
+        self.buttons = []
         self.scripts = []
         self.links = []
     def handle_starttag(self, tag, attrs):
@@ -20,7 +20,11 @@ class Probe(HTMLParser):
             self.in_select = {"name": a.get("name"), "id": a.get("id"), "options": []}
             self.selects.append(self.in_select)
         elif tag == "option" and self.in_select is not None:
-            self.in_select["options"].append(a.get("value"))
+            self.in_select["options"].append({"value":a.get("value"),"selected":"selected" in a})
+        elif tag == "input":
+            self.inputs.append({k:a.get(k) for k in ("type","name","value","id")})
+        elif tag == "button":
+            self.buttons.append({k:a.get(k) for k in ("type","name","value","id")})
         elif tag == "script" and a.get("src"):
             self.scripts.append(a["src"])
         elif tag == "a" and a.get("href"):
@@ -29,13 +33,16 @@ class Probe(HTMLParser):
         if tag == "select":
             self.in_select = None
 
-req = Request(URL, headers={"User-Agent": "EarthquakeYohouLab/1.0 public-data integration check"})
+req = Request("https://terras.gsi.go.jp/pos_main.php", headers={"User-Agent":"EarthquakeYohouLab/1.0"})
 with urlopen(req, timeout=30) as r:
-    raw = r.read()
-    print("HTTP", r.status, "bytes", len(raw), "final_url", r.url)
-p = Probe()
-p.feed(raw.decode("utf-8", "replace"))
-print("FORMS", p.forms)
-print("SELECTS", p.selects)
-print("SCRIPTS", p.scripts)
-print("DOWNLOAD_LINKS", [x for x in p.links if ".pos" in x or "download" in x.lower() or "pos" in x.lower()][:30])
+    raw=r.read()
+    print("HTTP",r.status,"bytes",len(raw))
+p=Probe(); p.feed(raw.decode("utf-8","replace"))
+print("FORMS",p.forms)
+print("INPUTS",p.inputs)
+print("BUTTONS",p.buttons)
+for x in p.selects:
+    vals=[o["value"] for o in x["options"]]
+    print("SELECT",x["name"],"count",len(vals),"first",vals[:8],"last",vals[-5:])
+print("SCRIPTS",p.scripts)
+print("LINKS",[x for x in p.links if "download" in x.lower() or "pos" in x.lower()][:20])
