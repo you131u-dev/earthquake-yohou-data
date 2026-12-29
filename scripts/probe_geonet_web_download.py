@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
-from io import BytesIO
+from urllib.parse import urljoin
 
 URL="https://terras.gsi.go.jp/pos_main.php"
 class Parser(HTMLParser):
@@ -25,6 +25,16 @@ with urlopen(req,timeout=30) as r: html=r.read().decode("utf-8","replace")
 p=Parser(); p.feed(html)
 station=next(s for s in p.selects if s["name"]=="observation_cd")
 years=next(s for s in p.selects if s["name"]=="YEAR")
-print("YEAR_OPTIONS",years["options"])
-print("HOKKAIDO_STATIONS",[x for x in station["options"] if any(k in x["text"] for k in ("札幌","千歳","苫小牧","室蘭","旭川","函館"))][:30])
 print("STATION_COUNT",len(station["options"]))
+print("HOKKAIDO_STATIONS",[x for x in station["options"] if any(k in x["text"] for k in ("札幌","千歳","苫小牧","室蘭","旭川","函館"))][:30])
+print("AVAILABLE_YEARS",[x["text"] for x in years["options"]])
+# One station and one year only: verify the public download endpoint without bulk retrieval.
+payload=urlencode({"sol":"F5.1","observation_cd":"020862","YEAR":"2026"}).encode()
+post=Request(urljoin(URL,"pos_download.php"),data=payload,headers={"User-Agent":"EarthquakeYohouLab/1.0","Referer":URL,"Content-Type":"application/x-www-form-urlencoded"})
+with urlopen(post,timeout=60) as r:
+    sample=r.read(4096)
+    print("POST_STATUS",r.status)
+    print("POST_CONTENT_TYPE",r.headers.get("Content-Type"))
+    print("POST_CONTENT_DISPOSITION",r.headers.get("Content-Disposition"))
+    print("POST_SAMPLE_BYTES",len(sample))
+    print("POST_SAMPLE_HEAD",repr(sample[:500]))
