@@ -13,6 +13,19 @@ print("HTML_HEAD",html[:5000])
 scripts=re.findall(r'<script[^>]+src=["\']([^"\']+)',html,re.I)
 styles=re.findall(r'<(?:link|script)[^>]+(?:href|src)=["\']([^"\']+)',html,re.I)
 print("ASSETS",scripts)
+for data_path in ["js/city.json","js/station.json","js/epi.json"]:
+    try:
+        raw=get(urljoin(BASE,data_path))
+        print("DATA_FILE",data_path,"length",len(raw),"head",raw[:1800])
+        import json
+        obj=json.loads(raw)
+        print("DATA_TYPE",data_path,type(obj).__name__,"length",len(obj) if hasattr(obj,"__len__") else None)
+        if isinstance(obj,dict):
+            print("DATA_KEYS",data_path,list(obj.keys())[:10])
+            for k,v in list(obj.items())[:3]: print("DATA_SAMPLE",data_path,k,str(v)[:500])
+        elif isinstance(obj,list):
+            for v in obj[:5]: print("DATA_SAMPLE",data_path,str(v)[:500])
+    except Exception as e: print("DATA_ERROR",data_path,repr(e))
 for asset in scripts:
     url=urljoin(BASE,asset)
     try:
