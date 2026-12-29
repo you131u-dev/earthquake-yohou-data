@@ -49,6 +49,7 @@ for station,year in tests:
   if line.strip()=="-DATA": in_data=False
   if in_data and line.strip() and not line.lstrip().startswith("*"): data_lines.append(line)
  print("SAMPLE",station,year,"status",status,"type",h.get("Content-Type"),"bytes",len(data),"filename",h.get("Content-Disposition"),"data_rows",len(data_lines),"header",repr(decoded[:230]))
+ print("POS_ROWS",station,year,[x for x in data_lines[:2]])
  if len(data)<100 or "ID           "+station not in decoded[:1000]:
   raise SystemExit("Unexpected/non-coordinate file for "+station+" "+year)
 
@@ -61,6 +62,13 @@ try:
  print("OFFSET_DISPOSITION",h.get("Content-Disposition"))
  print("OFFSET_BYTES",len(offset))
  print("OFFSET_HEAD",repr(offset[:1600]))
+ offset_text=offset.decode("cp932","replace")
+ offset_lines=offset_text.splitlines()
+ print("OFFSET_TOTAL_LINES",len(offset_lines))
+ print("OFFSET_FIRST_DATA",offset_lines[10:18])
+ for sid in ("020862","950128","940018"):
+  matches=[line for line in offset_lines if line.startswith(sid+",")]
+  print("OFFSET_STATION",sid,"COUNT",len(matches),"ROWS",matches[:30])
  if len(offset)<100 or b"<html" in offset[:200].lower():
   raise SystemExit("Offset correction endpoint did not return a data file")
 except Exception as e:
