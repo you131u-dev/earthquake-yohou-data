@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from html.parser import HTMLParser
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPCookieProcessor
 from urllib.parse import urlencode, urljoin
+from http.cookiejar import CookieJar
 
-URL="https://terras.gsi.go.jp/pos_main.php"
+BASE="https://terras.gsi.go.jp/"
+URL=urljoin(BASE,"pos_main.php")
 class Parser(HTMLParser):
  def __init__(self): super().__init__(); self.select=None; self.option=None; self.selects=[]; self.links=[]
  def handle_starttag(self,tag,attrs):
@@ -17,19 +19,28 @@ class Parser(HTMLParser):
   if tag=="option": self.option=None
   if tag=="select": self.select=None
 
+opener=build_opener(HTTPCookieProcessor(CookieJar()))
 def get(url,data=None):
  req=Request(url,data=data,headers={"User-Agent":"EarthquakeYohouLab/1.0","Referer":URL,"Content-Type":"application/x-www-form-urlencoded"})
- with urlopen(req,timeout=60) as r: return r.status,r.headers, r.read()
-with urlopen(Request(URL,headers={"User-Agent":"EarthquakeYohouLab/1.0"}),timeout=30) as r: html=r.read().decode("utf-8","replace")
-p=Parser(); p.feed(html)
-station=next(s for s in p.selects if s["name"]=="observation_cd")
+ with opener.open(req,timeout=60) as r: return r.status,r.headers,r.read()
+status,h,html=get(URL)
+p=Parser(); p.feed(html.decode("utf-8","replace"))
+stations=next(s for s in p.selects if s["name"]=="observation_cd")
 years=next(s for s in p.selects if s["name"]=="YEAR")
-print("STATION_COUNT",len(station["options"]))
-print("AVAILABLE_YEARS",[x["text"] for x in years["options"]])
-# Inspect response page for one station/year; no bulk request.
+print("STATION_COUNT",len(stations["options"]))
+print("YEARS",[x["text"] for x in years["options"]])
+# A single-station, single-year test only.
 payload=urlencode({"sol":"F5.1","observation_cd":"020862","YEAR":"2026"}).encode()
-status,headers,body=get(urljoin(URL,"pos_download.php"),payload)
-out=body.decode("utf-8","replace")
-print("POST_STATUS",status,"TYPE",headers.get("Content-Type"),"BYTES",len(body))
-print("POST_BODY",out[:6000])
-q=Parser(); q.feed(out); print("RESPONSE_LINKS",q.links)
+status,h,body=get(urljoin(BASE,"pos_download.php"),payload)
+page=Parser(); page.feed(body.decode("utf-8","replace"))
+links=[x for x in page.links if x and "file_download" in x]
+print("RESULT_PAGE_STATUS",status,"BYTES",len(body),"DOWNLOAD_LINKS",links)
+if not links: raise SystemExit("No coordinate download link found")
+status,h,data=get(urljoin(URL,links[0]))
+print("FILE_STATUS",status)
+print("FILE_CONTENT_TYPE",h.get("Content-Type"))
+print("FILE_DISPOSITION",h.get("Content-Disposition"))
+print("FILE_BYTES",len(data))
+print("FILE_HEAD",repr(data[:600]))
+if len(data)<100 or b"<!doctype html" in data[:100].lower():
+ raise SystemExit("Download did not return a coordinate data file")
