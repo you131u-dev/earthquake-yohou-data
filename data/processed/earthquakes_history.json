@@ -1,5 +1,24 @@
 [
   {
+    "event_id": "20261230000018",
+    "origin_time": "2026-12-30T00:00:00+09:00",
+    "latest_report_time": "2026-12-30T00:03:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "北海道東方沖",
+    "hypocenter": {
+      "latitude": 43.5,
+      "longitude": 146.9,
+      "depth_km": 60.0
+    },
+    "magnitude": 4.1,
+    "magnitude_text": "4.1",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20261229174338",
     "origin_time": "2026-12-29T17:43:00+09:00",
     "latest_report_time": "2026-12-29T17:46:00+09:00",
