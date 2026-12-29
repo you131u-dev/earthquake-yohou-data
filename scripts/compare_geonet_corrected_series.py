@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Investigation-only comparison of F5.1 daily XYZ coordinates and GSI offsets.
+"""Investigation-only F5.1 offset-correction sign/window check for station 020862.
 
-Downloads six station/year files for three documented antenna-related events.
-No files are committed and no production data is changed.
+Uses the official correction-file convention and 10-day windows excluding event day +/- 1.
+This is a single-station diagnostic, NOT a reproduction of GSI multi-baseline estimation.
+No production data is changed.
 """
 from datetime import date, timedelta
 from html.parser import HTMLParser
@@ -23,8 +24,9 @@ EVENTS = [
     date(2020, 11, 24),
     date(2022, 10, 19),
 ]
-YEARS = sorted({y for event in EVENTS for y in (event.year, event.year + 1)})
-WINDOW_DAYS = 7
+YEARS = sorted({event.year for event in EVENTS})
+WINDOW_DAYS = 10
+EXCLUDED_DAYS = 1
 
 
 class PageParser(HTMLParser):
@@ -161,6 +163,10 @@ def vec_sub(a, b):
     return tuple(x - y for x, y in zip(a, b))
 
 
+def vec_add(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
 def norm(v):
     return math.sqrt(sum(x * x for x in v))
 
@@ -176,27 +182,29 @@ def main():
         series.update(load_station_year(year))
 
     for event in EVENTS:
-        before_days = [event - timedelta(days=i) for i in range(WINDOW_DAYS, 0, -1)]
-        after_days = [event + timedelta(days=i) for i in range(WINDOW_DAYS)]
+        before_days = [event - timedelta(days=i) for i in range(WINDOW_DAYS + EXCLUDED_DAYS, EXCLUDED_DAYS, -1)]
+        after_days = [event + timedelta(days=i) for i in range(EXCLUDED_DAYS + 1, WINDOW_DAYS + EXCLUDED_DAYS + 1)]
         pre_raw = median_xyz(series, before_days)
         post_raw = median_xyz(series, after_days)
         raw_step = vec_sub(post_raw, pre_raw)
 
-        # GSI describes the file values as offsets; correction is the opposite sign.
-        # Therefore the change in applied correction across the event is -offset.
+        # The downloaded file is the F5.1 offset-CORRECTION file. Its XYZ values
+        # are the corrections to ADD to the raw coordinate series (not offsets
+        # to subtract). Verify this convention against the official GSI FAQ.
         event_row = next((r for r in offsets if r["day"] == event), None)
         if event_row is None:
             print("EVENT_SKIP", event.isoformat(), "no matching offset row")
             continue
-        offset = event_row["xyz"]
-        corrected_step = vec_sub(raw_step, offset)
+        correction = event_row["xyz"]
+        corrected_step = vec_add(raw_step, correction)
         print(
             "EVENT_RESULT",
             event.isoformat(),
             "comment", event_row["comment"],
-            "samples", WINDOW_DAYS, "/", WINDOW_DAYS,
+            "samples", len(before_days), "/", len(after_days),
+            "excluded_days", EXCLUDED_DAYS,
             "raw_step_xyz_m", tuple(round(x, 5) for x in raw_step),
-            "listed_offset_xyz_m", offset,
+            "listed_correction_xyz_m", correction,
             "corrected_residual_xyz_m", tuple(round(x, 5) for x in corrected_step),
             "raw_norm_mm", round(norm(raw_step) * 1000, 2),
             "residual_norm_mm", round(norm(corrected_step) * 1000, 2),
