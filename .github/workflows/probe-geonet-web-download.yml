@@ -1,8 +1,8 @@
 name: Probe GEONET public web download
 
 on:
-  push:
-    branches: [investigate/geonet-web-download]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
