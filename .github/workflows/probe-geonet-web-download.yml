@@ -18,3 +18,4 @@ jobs:
           python-version: "3.12"
       - run: python scripts/test_geonet_offset_parser.py
       - run: python scripts/probe_geonet_web_download.py
+      - run: python scripts/compare_geonet_corrected_series.py
