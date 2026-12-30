@@ -1,5 +1,26 @@
 [
   {
+    "event_id": "20261230111411",
+    "origin_time": "2026-12-30T11:14:00+09:00",
+    "latest_report_time": "2026-12-30T11:17:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "青森県津軽北部",
+    "hypocenter": {
+      "latitude": 40.7,
+      "longitude": 140.8,
+      "depth_km": 10.0
+    },
+    "magnitude": 4.9,
+    "magnitude_text": "4.9",
+    "max_intensity": "4",
+    "report_count": 3,
+    "report_types": [
+      "震源・震度情報",
+      "震源に関する情報",
+      "震度速報"
+    ]
+  },
+  {
     "event_id": "20261230005225",
     "origin_time": "2026-12-30T00:52:00+09:00",
     "latest_report_time": "2026-12-30T00:55:00+09:00",
