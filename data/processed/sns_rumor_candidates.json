@@ -2,7 +2,7 @@
   "schema_version": 2,
   "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2026-12-29T23:25:56.790612Z",
+  "generated_at": "2026-12-30T19:15:08.834390Z",
   "window_days": 7,
   "topics": [
     {
@@ -25,10 +25,10 @@
     {
       "id": "rumbling",
       "label": "地鳴り・異臭",
-      "post_count": 5,
+      "post_count": 6,
       "capped": false,
       "first_seen": "2026-12-24T21:39:21.642000Z",
-      "last_seen": "2026-12-29T00:39:50.852000Z",
+      "last_seen": "2026-12-30T02:17:53.947000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
       "assessment": {
         "status": "external_data",
@@ -42,10 +42,10 @@
     {
       "id": "animals",
       "label": "動物の異常行動",
-      "post_count": 1,
+      "post_count": 3,
       "capped": false,
       "first_seen": "2026-12-27T21:06:11.155000Z",
-      "last_seen": "2026-12-27T21:06:11.155000Z",
+      "last_seen": "2026-12-30T08:05:21.344000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%8B%95%E7%89%A9%20lang%3Aja",
       "assessment": {
         "status": "external_data",
