@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-30T19:15:31.479696Z",
+  "generated_at": "2026-12-30T23:36:11.117407Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-30T19:15:08.834390Z",
+  "sns_generated_at": "2026-12-30T23:35:47.231284Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
   },
-  "topic_count": 5,
-  "evidence_available_count": 1,
+  "topic_count": 6,
+  "evidence_available_count": 2,
   "topics": [
     {
       "id": "groundwater",
@@ -96,6 +96,36 @@
       "method": "機器由来や気象・通信要因を除外し、事前定義した異常値と地震記録を比較します。",
       "limitation": "SNSの受信不良や体感談は電磁波の測定値ではありません。",
       "evidence": null
+    },
+    {
+      "id": "small-quakes",
+      "title": "小さな地震のあとに大地震？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-small-to-large.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの結果あり",
+      "summary": "過去の大地震直前と対照期間を比較した探索的な結果です。件数の関連は予測能力を意味しません。",
+      "required_data": "気象庁の確定震源カタログ、同じ震央・暦日の対照期間",
+      "method": "2015〜2024年のM5以上の地震について、直前7日間・半径100kmのM3〜4.9の件数を、同じ震央・同じ暦日の別年と比較します。",
+      "limitation": "余震活動や地震系列の依存性、観測条件の時代差を完全には補正していません。 時間窓の重複や地震系列の依存性もあり、個別地震の予測には使えません。",
+      "evidence": {
+        "kind": "small_to_large",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "case_mean": 2.7738,
+        "control_mean": 1.8884,
+        "rate_ratio": 1.4689,
+        "rate_ratio_ci95": [
+          1.3249,
+          1.6445
+        ],
+        "matched_cases": 1198,
+        "summary": "過去の大地震直前と対照期間を比較した探索的な結果です。件数の関連は予測能力を意味しません。",
+        "limitation": "余震活動や地震系列の依存性、観測条件の時代差を完全には補正していません。"
+      }
     }
   ],
   "notes": [
