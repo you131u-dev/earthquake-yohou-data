@@ -1,5 +1,83 @@
 [
   {
+    "event_id": "20261230163213",
+    "origin_time": "2026-12-30T16:32:00+09:00",
+    "latest_report_time": "2026-12-30T16:34:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "宮城県北部",
+    "hypocenter": {
+      "latitude": 38.7,
+      "longitude": 141.3,
+      "depth_km": 110.0
+    },
+    "magnitude": 4.0,
+    "magnitude_text": "4.0",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
+    "event_id": "20261230153818",
+    "origin_time": "2026-12-30T15:38:00+09:00",
+    "latest_report_time": "2026-12-30T15:42:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "根室半島南東沖",
+    "hypocenter": {
+      "latitude": 43.4,
+      "longitude": 146.1,
+      "depth_km": 50.0
+    },
+    "magnitude": 4.1,
+    "magnitude_text": "4.1",
+    "max_intensity": "3",
+    "report_count": 3,
+    "report_types": [
+      "震源・震度情報",
+      "震源に関する情報",
+      "震度速報"
+    ]
+  },
+  {
+    "event_id": "20261230152155",
+    "origin_time": "2026-12-30T15:21:00+09:00",
+    "latest_report_time": "2026-12-30T15:25:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "静岡県西部",
+    "hypocenter": {
+      "latitude": 34.9,
+      "longitude": 137.9,
+      "depth_km": 20.0
+    },
+    "magnitude": 2.4,
+    "magnitude_text": "2.4",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
+    "event_id": "20261230144402",
+    "origin_time": "2026-12-30T14:44:00+09:00",
+    "latest_report_time": "2026-12-30T14:46:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "茨城県北部",
+    "hypocenter": {
+      "latitude": 36.5,
+      "longitude": 140.6,
+      "depth_km": 90.0
+    },
+    "magnitude": 3.4,
+    "magnitude_text": "3.4",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20261230125502",
     "origin_time": "2026-12-30T12:55:00+09:00",
     "latest_report_time": "2026-12-30T12:57:00+09:00",
