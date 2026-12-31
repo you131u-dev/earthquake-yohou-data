@@ -2,15 +2,15 @@
   "schema_version": 2,
   "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2026-12-31T14:43:46.864781Z",
+  "generated_at": "2026-12-31T19:06:22.737150Z",
   "window_days": 7,
   "topics": [
     {
       "id": "groundwater",
       "label": "地下水・井戸水",
-      "post_count": 11,
+      "post_count": 10,
       "capped": false,
-      "first_seen": "2026-12-24T16:29:47.647000Z",
+      "first_seen": "2026-12-26T06:55:57.641000Z",
       "last_seen": "2026-12-31T12:46:13.652000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "assessment": {
@@ -25,10 +25,10 @@
     {
       "id": "rumbling",
       "label": "地鳴り・異臭",
-      "post_count": 6,
+      "post_count": 7,
       "capped": false,
       "first_seen": "2026-12-24T21:39:21.642000Z",
-      "last_seen": "2026-12-30T02:17:53.947000Z",
+      "last_seen": "2026-12-31T15:05:33.455000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
       "assessment": {
         "status": "external_data",

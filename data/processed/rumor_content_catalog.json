@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T14:44:09.443703Z",
+  "generated_at": "2026-12-31T19:06:41.786965Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T14:43:46.864781Z",
+  "sns_generated_at": "2026-12-31T19:06:22.737150Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -14,7 +14,7 @@
     {
       "id": "groundwater",
       "title": "地下水・井戸水",
-      "post_count": 11,
+      "post_count": 10,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "page_url": "rumor-groundwater.html",
       "content_status": "needs_observation",
@@ -28,7 +28,7 @@
     {
       "id": "rumbling",
       "title": "変な音や臭いは、地震の前触れ？",
-      "post_count": 6,
+      "post_count": 7,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
       "page_url": "rumor-ground-noise-odor.html",
       "content_status": "needs_observation",
