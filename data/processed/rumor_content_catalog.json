@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T03:06:46.558660Z",
+  "generated_at": "2026-12-31T03:23:22.470921Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T03:06:24.026725Z",
+  "sns_generated_at": "2026-12-31T03:22:33.116052Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
   },
-  "topic_count": 6,
-  "evidence_available_count": 2,
+  "topic_count": 13,
+  "evidence_available_count": 9,
   "topics": [
     {
       "id": "groundwater",
@@ -126,6 +126,385 @@
         "matched_cases": 1198,
         "summary": "この比較では、大地震直前7日間の小地震は対照期間の1.47倍。ただし、前兆や予測能力を示す結果ではありません。",
         "limitation": "余震活動や地震系列の依存性、観測条件の時代差を完全には補正していません。"
+      }
+    },
+    {
+      "id": "moon",
+      "title": "月齢と大きな地震",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-moon-phase.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "新月・満月の前後1日では、M5以上の発生率は他の日より少ない結果（比 0.83）。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "2015〜2024年のM5以上を対象に、平均月齢で新月・満月の前後1日とその他の日を比較。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 月齢は平均朔望月による近似で、天文暦の厳密な月相ではありません。複数の期間幅を試した探索的比較です。",
+      "evidence": {
+        "kind": "moon_phase",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "near_events": 193,
+        "other_events": 1473,
+        "rate_ratio": 0.834,
+        "ci95": [
+          0.7178,
+          0.969
+        ],
+        "near_days": 496,
+        "other_days": 3157,
+        "summary": "新月・満月の前後1日では、M5以上の発生率比は0.83。予知を示す結果ではありません。"
+      }
+    },
+    {
+      "id": "time-of-day",
+      "title": "地震が起きやすい時間帯？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-time-of-day.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "M3以上の記録が最も多かったのは23時台。ただし、時間帯による危険度の差を示すものではありません。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "日本時間の1時間ごとにM3以上の件数を集計。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 JMA確定震源カタログを日本時間の1時間ごとに集計。時間帯別件数の記述集計であり、危険度や将来の発生を示さない。",
+      "evidence": {
+        "kind": "hour",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "peak_hour": 23,
+        "peak_count": 3001,
+        "total_events": 65504,
+        "summary": "M3以上の記録が最も多かったのは23時台。ただし、時間帯による危険度の差を示すものではありません。"
+      }
+    },
+    {
+      "id": "seasonal",
+      "title": "地震は季節で増える？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-seasonal.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "季節別では春の平均件数が最多。季節ごとの危険度を示すものではありません。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "2015〜2024年のM3以上を四季に分け、10年間の年平均件数を比較。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 JSTの暦月で4季に分類した記述集計。季節ごとの危険度や将来の発生を示さない。",
+      "evidence": {
+        "kind": "season",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "seasons": [
+          {
+            "season": "冬",
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "m3plus_count": 16795,
+            "m5plus_count": 363,
+            "m3plus_average_per_year": 1679.5,
+            "m5plus_average_per_year": 36.3
+          },
+          {
+            "season": "春",
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "m3plus_count": 17751,
+            "m5plus_count": 457,
+            "m3plus_average_per_year": 1775.1,
+            "m5plus_average_per_year": 45.7
+          },
+          {
+            "season": "夏",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "m3plus_count": 14828,
+            "m5plus_count": 409,
+            "m3plus_average_per_year": 1482.8,
+            "m5plus_average_per_year": 40.9
+          },
+          {
+            "season": "秋",
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "m3plus_count": 16130,
+            "m5plus_count": 437,
+            "m3plus_average_per_year": 1613.0,
+            "m5plus_average_per_year": 43.7
+          }
+        ],
+        "years_covered": 10,
+        "total_events": 65504,
+        "summary": "季節別では春の平均件数が最多。季節ごとの危険度を示すものではありません。"
+      }
+    },
+    {
+      "id": "depth-magnitude",
+      "title": "浅い地震ほど大きくなる？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-depth-magnitude.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "M3以上の記録内でM5以上の割合が最も高い深さ帯は0〜30km（2.97%）。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "震源の深さ帯ごとに、M3以上の記録に占めるM5以上の割合を集計。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 M3以上のカタログ記録内で深さ別のM5以上割合を記述。発生確率・危険度・因果関係を示さない。",
+      "evidence": {
+        "kind": "depth",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "depth_bands": [
+          {
+            "band": "0〜30km",
+            "min_depth_km": 0,
+            "max_depth_km": 30,
+            "m3plus_count": 26254,
+            "m5plus_count": 779,
+            "m6plus_count": 97,
+            "m5plus_share_percent": 2.97
+          },
+          {
+            "band": "30〜70km",
+            "min_depth_km": 30,
+            "max_depth_km": 70,
+            "m3plus_count": 24802,
+            "m5plus_count": 533,
+            "m6plus_count": 57,
+            "m5plus_share_percent": 2.15
+          },
+          {
+            "band": "70〜150km",
+            "min_depth_km": 70,
+            "max_depth_km": 150,
+            "m3plus_count": 6276,
+            "m5plus_count": 143,
+            "m6plus_count": 12,
+            "m5plus_share_percent": 2.28
+          },
+          {
+            "band": "150〜300km",
+            "min_depth_km": 150,
+            "max_depth_km": 300,
+            "m3plus_count": 3517,
+            "m5plus_count": 92,
+            "m6plus_count": 15,
+            "m5plus_share_percent": 2.62
+          },
+          {
+            "band": "300km以上",
+            "min_depth_km": 300,
+            "max_depth_km": null,
+            "m3plus_count": 4655,
+            "m5plus_count": 119,
+            "m6plus_count": 22,
+            "m5plus_share_percent": 2.56
+          }
+        ],
+        "total_events": 65504,
+        "summary": "M3以上の記録内でM5以上の割合が最も高い深さ帯は0〜30km（2.97%）。"
+      }
+    },
+    {
+      "id": "aftershock-decay",
+      "title": "大地震のあと余震はどう減る？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-aftershock-decay.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "M6以上の地震の周辺では、余震候補の発生頻度は時間とともに低下する傾向です。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "M6以上の地震から100km以内・30日以内のM3以上を時間帯別に集計（地震学的な余震認定ではありません）。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 M6以上の地震から半径100km以内・30日以内に発生したM3以上を余震候補として集計。地震学的な余震認定ではなく、予測・危険度を示さない。",
+      "evidence": {
+        "kind": "aftershock",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "bins": [
+          {
+            "label": "0〜1日",
+            "start_day": 0,
+            "end_day": 1,
+            "days": 1,
+            "candidate_event_count": 4258,
+            "average_per_mainshock": 26.28,
+            "average_per_mainshock_per_day": 26.284
+          },
+          {
+            "label": "1〜3日",
+            "start_day": 1,
+            "end_day": 3,
+            "days": 2,
+            "candidate_event_count": 1968,
+            "average_per_mainshock": 12.15,
+            "average_per_mainshock_per_day": 6.0741
+          },
+          {
+            "label": "3〜7日",
+            "start_day": 3,
+            "end_day": 7,
+            "days": 4,
+            "candidate_event_count": 1358,
+            "average_per_mainshock": 8.38,
+            "average_per_mainshock_per_day": 2.0957
+          },
+          {
+            "label": "7〜14日",
+            "start_day": 7,
+            "end_day": 14,
+            "days": 7,
+            "candidate_event_count": 1147,
+            "average_per_mainshock": 7.08,
+            "average_per_mainshock_per_day": 1.0115
+          },
+          {
+            "label": "14〜30日",
+            "start_day": 14,
+            "end_day": 30,
+            "days": 16,
+            "candidate_event_count": 1951,
+            "average_per_mainshock": 12.04,
+            "average_per_mainshock_per_day": 0.7527
+          }
+        ],
+        "mainshock_count": 162,
+        "radius_km": 100,
+        "followup_days": 30,
+        "summary": "M6以上の地震の周辺では、余震候補の発生頻度は時間とともに低下する傾向です。"
+      }
+    },
+    {
+      "id": "weekday",
+      "title": "地震に多い曜日はある？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-weekday.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "曜日別の記述集計では火曜日の件数が最多。ただし曜日による地震の起きやすさを示しません。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "日本時間の曜日別件数を、その曜日の日数で割って100日あたりに換算。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 日本時間の曜日別件数を、各曜日の日数で割って100日あたりに換算した記述集計。曜日別の危険度や将来の発生を示さない。",
+      "evidence": {
+        "kind": "weekday",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "weekdays": [
+          {
+            "weekday": 0,
+            "label": "月",
+            "m3plus_count": 9481,
+            "m5plus_count": 278,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1816.284,
+            "m5plus_per_100_days": 53.257
+          },
+          {
+            "weekday": 1,
+            "label": "火",
+            "m3plus_count": 9574,
+            "m5plus_count": 235,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1834.1,
+            "m5plus_per_100_days": 45.019
+          },
+          {
+            "weekday": 2,
+            "label": "水",
+            "m3plus_count": 9359,
+            "m5plus_count": 225,
+            "days_observed": 521,
+            "m3plus_per_100_days": 1796.353,
+            "m5plus_per_100_days": 43.186
+          },
+          {
+            "weekday": 3,
+            "label": "木",
+            "m3plus_count": 9296,
+            "m5plus_count": 240,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1780.843,
+            "m5plus_per_100_days": 45.977
+          },
+          {
+            "weekday": 4,
+            "label": "金",
+            "m3plus_count": 9077,
+            "m5plus_count": 232,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1738.889,
+            "m5plus_per_100_days": 44.444
+          },
+          {
+            "weekday": 5,
+            "label": "土",
+            "m3plus_count": 9526,
+            "m5plus_count": 242,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1824.904,
+            "m5plus_per_100_days": 46.36
+          },
+          {
+            "weekday": 6,
+            "label": "日",
+            "m3plus_count": 9191,
+            "m5plus_count": 214,
+            "days_observed": 522,
+            "m3plus_per_100_days": 1760.728,
+            "m5plus_per_100_days": 40.996
+          }
+        ],
+        "total_events": 65504,
+        "summary": "曜日別の記述集計では火曜日の件数が最多。ただし曜日による地震の起きやすさを示しません。"
+      }
+    },
+    {
+      "id": "daily-presence",
+      "title": "地震が起きない日はある？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "rumor-daily-presence.html",
+      "content_status": "evidence_available",
+      "status_label": "過去データの集計あり",
+      "summary": "M3以上の記録がなかった日は0日／3,653日。M3未満の地震がなかったという意味ではありません。",
+      "required_data": "気象庁の確定震源カタログ",
+      "method": "日本時間の暦日ごとにM3以上の記録の有無を集計。",
+      "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 M3以上の記録があった日数を日本時間の暦日で集計。記録なしはM3未満を含む地震がなかった意味ではなく、気象庁カタログにM3以上の記録がない日を指す。",
+      "evidence": {
+        "kind": "daily",
+        "period": {
+          "start": "2015-01-01",
+          "end": "2024-12-31"
+        },
+        "total_days": 3653,
+        "active_days": 3653,
+        "zero_event_days": 0,
+        "average_events_per_day": 17.932,
+        "summary": "M3以上の記録がなかった日は0日／3,653日。M3未満の地震がなかったという意味ではありません。"
       }
     }
   ],
