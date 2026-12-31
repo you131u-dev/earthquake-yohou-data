@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T10:25:41.290356Z",
+  "generated_at": "2026-12-31T12:17:33.677752Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T10:25:18.580960Z",
+  "sns_generated_at": "2026-12-31T12:17:10.450434Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -14,7 +14,7 @@
     {
       "id": "groundwater",
       "title": "地下水・井戸水",
-      "post_count": 9,
+      "post_count": 10,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "page_url": "rumor-groundwater.html",
       "content_status": "needs_observation",
@@ -60,7 +60,7 @@
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
       "page_url": "rumor-quiescence.html",
       "content_status": "evidence_available",
-      "status_label": "過去データで比較",
+      "status_label": "過去データの結果あり",
       "summary": "大きな地震の前に、近くの小さな地震が減っていたかを比べました。",
       "required_data": "地域・期間・地震の規模",
       "method": "大きな地震の前7日間と、同じ場所・同じ日付の別の年を比べます。",
@@ -246,7 +246,7 @@
             ],
             "m3plus_count": 16130,
             "m5plus_count": 437,
-            "m3plus_average_per_year": 1613,
+            "m3plus_average_per_year": 1613.0,
             "m5plus_average_per_year": 43.7
           }
         ],
@@ -522,8 +522,8 @@
       "evidence": {
         "kind": "before_after",
         "event_count": 1666,
-        "before_median": 4,
-        "after_median": 7,
+        "before_median": 4.0,
+        "after_median": 7.0,
         "after_greater_count": 892,
         "same_count": 289,
         "after_smaller_count": 485,
