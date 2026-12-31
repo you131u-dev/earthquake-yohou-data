@@ -246,7 +246,7 @@
             ],
             "m3plus_count": 16130,
             "m5plus_count": 437,
-            "m3plus_average_per_year": 1613.0,
+            "m3plus_average_per_year": 1613,
             "m5plus_average_per_year": 43.7
           }
         ],
@@ -505,6 +505,29 @@
         "zero_event_days": 0,
         "average_events_per_day": 17.932,
         "summary": "M3以上の記録がなかった日は0日／3,653日。M3未満の地震がなかったという意味ではありません。"
+      }
+    },
+    {
+      "id": "before-after",
+      "title": "大地震のあと、近くの地震は増える？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "before-after-activity.html",
+      "content_status": "evidence_available",
+      "status_label": "過去10年の記録で比較",
+      "summary": "M5以上の地震では、周辺のM3以上の記録数の中央値は前14日より後14日の方が多い結果。ただし余震を含む事後の集計で、前兆や予測ではありません。",
+      "required_data": "気象庁の確定震源カタログ（M3以上）、震央位置、発生日時、マグニチュード",
+      "method": "M5以上の地震ごとに半径100km以内のM3以上を、前後14日で比較。対象地震自身は除外します。",
+      "limitation": "余震を含む事後の比較です。大地震後に増える傾向は前兆を示しません。地震活動の重なりや地域差もあり、個々の地震の予測には使えません。",
+      "evidence": {
+        "kind": "before_after",
+        "event_count": 1666,
+        "before_median": 4,
+        "after_median": 7,
+        "after_greater_count": 892,
+        "same_count": 289,
+        "after_smaller_count": 485,
+        "summary": "M5以上の地震1,666件を調べると、周辺M3以上の件数中央値は前14日が4件、後14日が7件。"
       }
     }
   ],
