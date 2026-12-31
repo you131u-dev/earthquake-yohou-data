@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T12:30:18.195697Z",
+  "generated_at": "2026-12-31T12:32:59.523982Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T12:30:01.324742Z",
+  "sns_generated_at": "2026-12-31T12:32:37.735066Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -130,7 +130,7 @@
     },
     {
       "id": "moon",
-      "title": "月齢と大きな地震",
+      "title": "満月・新月の前後は地震が増える？",
       "post_count": 0,
       "search_url": null,
       "page_url": "rumor-moon-phase.html",
