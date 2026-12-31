@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source": "地震予兆ラボ・気象庁収集履歴",
-  "generated_at": "2026-12-31T17:54:50.618217+00:00",
-  "data_through": "2026-12-31T22:10:00+09:00",
+  "generated_at": "2026-12-31T18:24:07.800558+00:00",
+  "data_through": "2027-01-01T03:10:00+09:00",
   "definition": {
     "trigger": "M5.0以上または最大震度5弱以上",
     "counted_events": "対象地震以後に発生したM3.0以上",
@@ -14,7 +14,7 @@
     ],
     "coverage_rule": "各対象日の収集成功36回以上。開始日と終了日は対象時刻を収集期間が挟むこと。"
   },
-  "history_event_count": 179,
+  "history_event_count": 181,
   "tracked_event_count": 6,
   "events": [
     {
