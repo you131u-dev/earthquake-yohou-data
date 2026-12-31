@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T10:25:02.683807Z",
+  "generated_at": "2026-12-31T10:25:41.290356Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T10:24:40.606495Z",
+  "sns_generated_at": "2026-12-31T10:25:18.580960Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
   },
-  "topic_count": 13,
-  "evidence_available_count": 9,
+  "topic_count": 14,
+  "evidence_available_count": 10,
   "topics": [
     {
       "id": "groundwater",
@@ -505,6 +505,29 @@
         "zero_event_days": 0,
         "average_events_per_day": 17.932,
         "summary": "M3以上の記録がなかった日は0日／3,653日。M3未満の地震がなかったという意味ではありません。"
+      }
+    },
+    {
+      "id": "before-after",
+      "title": "大地震のあと、近くの地震は増える？",
+      "post_count": 0,
+      "search_url": null,
+      "page_url": "before-after-activity.html",
+      "content_status": "evidence_available",
+      "status_label": "過去10年の記録で比較",
+      "summary": "M5以上の地震1,666件では、周辺M3以上の件数中央値は前14日が4件、後14日が7件。余震を含む発生後の集計で、前兆や予測を示しません。",
+      "required_data": "気象庁の確定震源カタログ（M3以上）、震央位置、発生日時、マグニチュード",
+      "method": "M5以上の地震ごとに半径100km以内のM3以上を、前後14日で比較。対象地震自身は除外します。",
+      "limitation": "余震を含む事後の比較です。大地震後に増える傾向は前兆を示しません。地震活動の重なりや地域差もあり、個々の地震の予測には使えません。",
+      "evidence": {
+        "kind": "before_after",
+        "event_count": 1666,
+        "before_median": 4.0,
+        "after_median": 7.0,
+        "after_greater_count": 892,
+        "same_count": 289,
+        "after_smaller_count": 485,
+        "summary": "M5以上の地震1,666件では、周辺M3以上の件数中央値は前14日が4件、後14日が7件。余震を含む発生後の集計で、前兆や予測を示しません。"
       }
     }
   ],
