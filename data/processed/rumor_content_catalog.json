@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T12:19:29.014863Z",
+  "generated_at": "2026-12-31T12:26:37.294369Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T12:19:02.180850Z",
+  "sns_generated_at": "2026-12-31T12:26:16.979027Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -92,8 +92,8 @@
       "content_status": "needs_observation",
       "status_label": "追加観測データが必要",
       "summary": "気象庁の地磁気データで検証準備中。観測データを取り込むまでは結論を出しません。",
-      "required_data": "気象庁の女満別・柿岡の地磁気確定毎分値、宇宙天気指標、気象庁の震源カタログ",
-      "method": "複数観測所の地磁気変化を比較し、太陽活動・磁気嵐・季節変化と欠測を確認したうえで、地震前後と別の時期を比較します。",
+      "required_data": "気象庁の女満別・柿岡の地磁気観測値（1分ごと）、太陽活動のデータ、気象庁が確定した地震記録",
+      "method": "複数観測所の地磁気変化を比較し、太陽活動・地磁気の乱れ・季節変化・記録の抜けを確認したうえで、地震前後と別の時期を比較します。",
       "limitation": "地磁気は太陽活動や日変化などの影響を受けます。データ未取得のため、現時点で地震との関係について結論はありません。",
       "evidence": null
     },
