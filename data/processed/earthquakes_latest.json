@@ -1,5 +1,24 @@
 [
   {
+    "event_id": "20261231221019",
+    "origin_time": "2026-12-31T22:10:00+09:00",
+    "latest_report_time": "2026-12-31T22:12:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "熊本県天草・芦北地方",
+    "hypocenter": {
+      "latitude": 32.4,
+      "longitude": 130.5,
+      "depth_km": 0.0
+    },
+    "magnitude": 2.6,
+    "magnitude_text": "2.6",
+    "max_intensity": "1",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20261231085948",
     "origin_time": "2026-12-31T08:59:00+09:00",
     "latest_report_time": "2026-12-31T09:02:00+09:00",
@@ -3050,25 +3069,6 @@
     },
     "magnitude": 3.5,
     "magnitude_text": "3.5",
-    "max_intensity": "1",
-    "report_count": 1,
-    "report_types": [
-      "震源・震度情報"
-    ]
-  },
-  {
-    "event_id": "20261201215303",
-    "origin_time": "2026-12-01T21:53:00+09:00",
-    "latest_report_time": "2026-12-01T21:56:00+09:00",
-    "latest_report_type": "震源・震度情報",
-    "area": "北海道東方沖",
-    "hypocenter": {
-      "latitude": 43.3,
-      "longitude": 147.1,
-      "depth_km": 50.0
-    },
-    "magnitude": 4.3,
-    "magnitude_text": "4.3",
     "max_intensity": "1",
     "report_count": 1,
     "report_types": [
