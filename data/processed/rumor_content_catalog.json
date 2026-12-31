@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T12:27:49.738282Z",
+  "generated_at": "2026-12-31T12:28:23.366958Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T12:27:27.584162Z",
+  "sns_generated_at": "2026-12-31T12:28:00.261199Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
