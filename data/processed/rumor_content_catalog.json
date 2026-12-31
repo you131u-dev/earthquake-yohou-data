@@ -136,7 +136,7 @@
       "page_url": "rumor-moon-phase.html",
       "content_status": "evidence_available",
       "status_label": "過去データの集計あり",
-      "summary": "新月・満月の前後1日では、M5以上の地震の1日あたりの件数は、他の日の約0.83倍でした（少ない）。",
+      "summary": "新月・満月の前後1日では、M5以上の地震の1日あたりの件数は、他の日の約0.83倍でした。",
       "required_data": "気象庁の確定震源カタログ",
       "method": "2015〜2024年のM5以上を対象に、月の満ち欠けの周期から求めた月齢を使い、新月・満月の前後1日とその他の日を比較。",
       "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 月齢は月の満ち欠けが一周する約29.5日の周期から求めた目安で、天文暦の正確な月の位置とは異なります。比べる期間の長さを変えた探索的な比較です。",
@@ -246,7 +246,7 @@
             ],
             "m3plus_count": 16130,
             "m5plus_count": 437,
-            "m3plus_average_per_year": 1613.0,
+            "m3plus_average_per_year": 1613,
             "m5plus_average_per_year": 43.7
           }
         ],
@@ -522,8 +522,8 @@
       "evidence": {
         "kind": "before_after",
         "event_count": 1666,
-        "before_median": 4.0,
-        "after_median": 7.0,
+        "before_median": 4,
+        "after_median": 7,
         "after_greater_count": 892,
         "same_count": 289,
         "after_smaller_count": 485,
