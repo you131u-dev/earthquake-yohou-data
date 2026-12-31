@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T12:38:06.804076Z",
+  "generated_at": "2026-12-31T13:29:25.930221Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T12:37:42.822501Z",
+  "sns_generated_at": "2026-12-31T13:29:03.728299Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -14,7 +14,7 @@
     {
       "id": "groundwater",
       "title": "地下水・井戸水",
-      "post_count": 10,
+      "post_count": 11,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "page_url": "rumor-groundwater.html",
       "content_status": "needs_observation",
@@ -326,15 +326,15 @@
     },
     {
       "id": "aftershock-decay",
-      "title": "大地震のあと余震はどう減る？",
+      "title": "大きな地震のあと、近くの地震はどう変わる？",
       "post_count": 0,
       "search_url": null,
       "page_url": "rumor-aftershock-decay.html",
       "content_status": "evidence_available",
       "status_label": "過去データの集計あり",
-      "summary": "M6以上の地震の周辺では、余震候補の発生頻度は時間とともに低下する傾向です。",
+      "summary": "この集計では、大きな地震の直後より、14〜30日後の方が近くの地震の1日平均件数は少なくなりました。",
       "required_data": "気象庁の確定震源カタログ",
-      "method": "M6以上の地震から100km以内・30日以内のM3以上を時間帯別に集計（地震学的な余震認定ではありません）。",
+      "method": "M6以上の地震から100km以内・30日以内に起きたM3以上を期間別に集計。地震学上の「余震」と確認された地震ではありません。",
       "limitation": "2015〜2024年の記述集計です。観測条件や地震系列の依存性を完全には調整しておらず、前兆・因果関係・将来の発生確率を示しません。 M6以上の地震から半径100km以内・30日以内に発生したM3以上を余震候補として集計。地震学的な余震認定ではなく、予測・危険度を示さない。",
       "evidence": {
         "kind": "aftershock",
@@ -392,7 +392,7 @@
         "mainshock_count": 162,
         "radius_km": 100,
         "followup_days": 30,
-        "summary": "M6以上の地震の周辺では、余震候補の発生頻度は時間とともに低下する傾向です。"
+        "summary": "この集計では、大きな地震の直後より、14〜30日後の方が近くの地震の1日平均件数は少なくなりました。"
       }
     },
     {
