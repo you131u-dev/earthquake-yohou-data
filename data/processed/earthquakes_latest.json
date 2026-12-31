@@ -1348,8 +1348,8 @@
     "latest_report_type": "顕著な地震の震源要素更新のお知らせ",
     "area": "北海道東方沖",
     "hypocenter": {
-      "latitude": 4341.3,
-      "longitude": 14658.7,
+      "latitude": 43.68833333333333,
+      "longitude": 146.97833333333332,
       "depth_km": 52.0
     },
     "magnitude": 7.4,
