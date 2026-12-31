@@ -55,16 +55,16 @@
     },
     {
       "id": "quiet",
-      "title": "地震前の静けさ",
+      "title": "地震が少ないと、大地震が近い？",
       "post_count": 1,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
       "page_url": "rumor-quiescence.html",
       "content_status": "evidence_available",
-      "status_label": "過去データの結果あり",
-      "summary": "場所・期間・対象マグニチュードを決めれば、JMA記録の地震回数を比較できます。",
-      "required_data": "具体的な地域、静かだった期間、比較する通常期間",
-      "method": "観測網・データ欠損を確認し、同じ地域・規模条件で前期間と比較します。",
-      "limitation": "SNS集計には場所と期間がなく、この投稿件数だけでは検証できません。",
+      "status_label": "過去データで比較",
+      "summary": "大きな地震の前に、近くの小さな地震が減っていたかを比べました。",
+      "required_data": "地域・期間・地震の規模",
+      "method": "大きな地震の前7日間と、同じ場所・同じ日付の別の年を比べます。",
+      "limitation": "SNSの投稿だけでは、場所や期間を特定できないため、噂そのものは確かめられません。",
       "evidence": {
         "kind": "quiescence",
         "period": {
@@ -79,8 +79,8 @@
           0.033
         ],
         "matched_cases": 1113,
-        "summary": "減少割合の差は95%区間が0をまたいでおり、明確な差は確認できません。",
-        "limitation": "2015〜2024年の短期比較です。地域・観測条件の違いを完全には補正しておらず、予知や将来確率を示しません。"
+        "summary": "小さな地震が減った割合に、明確な差は確認できませんでした。",
+        "limitation": "2015〜2024年の短期間の比較です。地域や観測方法の違いをすべて取り除けていないため、地震予知や将来の発生確率を示すものではありません。"
       }
     },
     {
@@ -246,7 +246,7 @@
             ],
             "m3plus_count": 16130,
             "m5plus_count": 437,
-            "m3plus_average_per_year": 1613.0,
+            "m3plus_average_per_year": 1613,
             "m5plus_average_per_year": 43.7
           }
         ],
@@ -522,8 +522,8 @@
       "evidence": {
         "kind": "before_after",
         "event_count": 1666,
-        "before_median": 4.0,
-        "after_median": 7.0,
+        "before_median": 4,
+        "after_median": 7,
         "after_greater_count": 892,
         "same_count": 289,
         "after_smaller_count": 485,
