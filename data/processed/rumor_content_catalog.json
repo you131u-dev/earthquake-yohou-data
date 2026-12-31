@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T13:36:52.076219Z",
+  "generated_at": "2026-12-31T14:44:09.443703Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T13:36:29.381379Z",
+  "sns_generated_at": "2026-12-31T14:43:46.864781Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -79,7 +79,7 @@
           0.033
         ],
         "matched_cases": 1113,
-        "summary": "小さな地震が減った割合に、明確な差は確認できませんでした。",
+        "summary": "大地震の直前7日間と、同じ場所・同じ時期の別の年で、地震が減っていた割合に明確な差は確認できませんでした。",
         "limitation": "2015〜2024年の短期間の比較です。地域や観測方法の違いをすべて取り除けていないため、地震予知や将来の発生確率を示すものではありません。"
       }
     },
