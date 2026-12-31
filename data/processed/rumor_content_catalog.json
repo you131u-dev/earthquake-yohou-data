@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2026-12-31T12:37:11.819796Z",
+  "generated_at": "2026-12-31T12:38:06.804076Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2026-12-31T12:36:54.533703Z",
+  "sns_generated_at": "2026-12-31T12:37:42.822501Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -246,7 +246,7 @@
             ],
             "m3plus_count": 16130,
             "m5plus_count": 437,
-            "m3plus_average_per_year": 1613,
+            "m3plus_average_per_year": 1613.0,
             "m5plus_average_per_year": 43.7
           }
         ],
@@ -522,8 +522,8 @@
       "evidence": {
         "kind": "before_after",
         "event_count": 1666,
-        "before_median": 4,
-        "after_median": 7,
+        "before_median": 4.0,
+        "after_median": 7.0,
         "after_greater_count": 892,
         "same_count": 289,
         "after_smaller_count": 485,
