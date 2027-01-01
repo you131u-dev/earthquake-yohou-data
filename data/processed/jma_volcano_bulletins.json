@@ -3,10 +3,73 @@
   "source": "気象庁防災情報XML・地震火山情報（長期フィード）",
   "source_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
   "guide_url": "https://xml.kishou.go.jp/xmlpull",
-  "generated_at": "2027-01-01T04:00:41+00:00",
+  "generated_at": "2027-01-01T07:21:36+00:00",
   "feed_retention_note": "長期フィードは毎時更新され、数日間の電文を掲載。",
   "interpretation": "重要な火山関連発表のタイトル・原文リンクを抽出。詳細XMLから火山名を特定できた場合のみ地方分類。該当発表がないことは火山活動がないことを意味しない。",
   "entries": [
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:03:37Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070337_0_VFVO51_400000.xml",
+      "volcano_name": "阿蘇山",
+      "region": "九州・沖縄"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:02:53Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070254_0_VFVO51_400000.xml",
+      "volcano_name": "諏訪之瀬島",
+      "region": "九州・沖縄"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:02:09Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070209_0_VFVO51_400000.xml",
+      "volcano_name": "薩摩硫黄島",
+      "region": "九州・沖縄"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:01:23Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070123_0_VFVO51_400000.xml",
+      "volcano_name": "桜島",
+      "region": "九州・沖縄"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:00:34Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070034_0_VFVO51_400000.xml",
+      "volcano_name": "霧島山",
+      "region": "九州・沖縄"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:00:25Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070025_0_VFVO51_010000.xml",
+      "volcano_name": "草津白根山",
+      "region": "関東"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:00:13Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070013_0_VFVO51_010000.xml",
+      "volcano_name": null,
+      "region": null
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:00:13Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070013_0_VFVO51_016000.xml",
+      "volcano_name": "北海道駒ヶ岳",
+      "region": "北海道"
+    },
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-01T07:00:06Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270101070006_0_VFVO51_016000.xml",
+      "volcano_name": "十勝岳",
+      "region": "北海道"
+    },
     {
       "title": "火山の状況に関する解説情報",
       "updated": "2026-12-31T07:00:08Z",
@@ -53,76 +116,27 @@
       "title": "噴火に関する火山観測報",
       "updated": "2026-12-29T09:54:02Z",
       "url": "https://www.data.jma.go.jp/developer/xml/data/20261229095402_0_VFVO52_400000.xml",
-      "volcano_name": "桜島",
-      "region": "九州・沖縄"
+      "volcano_name": null,
+      "region": null
     },
     {
       "title": "噴火に関する火山観測報",
       "updated": "2026-12-29T09:44:22Z",
       "url": "https://www.data.jma.go.jp/developer/xml/data/20261229094423_0_VFVO52_400000.xml",
-      "volcano_name": "桜島",
-      "region": "九州・沖縄"
+      "volcano_name": null,
+      "region": null
     },
     {
       "title": "火山の状況に関する解説情報",
       "updated": "2026-12-28T07:00:42Z",
       "url": "https://www.data.jma.go.jp/developer/xml/data/20261228070042_0_VFVO51_400000.xml",
-      "volcano_name": "桜島",
-      "region": "九州・沖縄"
+      "volcano_name": null,
+      "region": null
     },
     {
       "title": "火山の状況に関する解説情報",
       "updated": "2026-12-25T07:04:15Z",
       "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070416_0_VFVO51_400000.xml",
-      "volcano_name": "阿蘇山",
-      "region": "九州・沖縄"
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:03:21Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070321_0_VFVO51_400000.xml",
-      "volcano_name": "諏訪之瀬島",
-      "region": "九州・沖縄"
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:02:28Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070228_0_VFVO51_400000.xml",
-      "volcano_name": "薩摩硫黄島",
-      "region": "九州・沖縄"
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:01:35Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070136_0_VFVO51_400000.xml",
-      "volcano_name": "桜島",
-      "region": "九州・沖縄"
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:00:39Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070039_0_VFVO51_400000.xml",
-      "volcano_name": "霧島山",
-      "region": "九州・沖縄"
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:00:09Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070009_0_VFVO51_010000.xml",
-      "volcano_name": null,
-      "region": null
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:00:07Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070007_0_VFVO51_016000.xml",
-      "volcano_name": null,
-      "region": null
-    },
-    {
-      "title": "火山の状況に関する解説情報",
-      "updated": "2026-12-25T07:00:03Z",
-      "url": "https://www.data.jma.go.jp/developer/xml/data/20261225070003_0_VFVO51_016000.xml",
       "volcano_name": null,
       "region": null
     }
