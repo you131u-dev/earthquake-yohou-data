@@ -1,5 +1,24 @@
 [
   {
+    "event_id": "20270102023625",
+    "origin_time": "2027-01-02T02:36:00+09:00",
+    "latest_report_time": "2027-01-02T02:39:00+09:00",
+    "latest_report_type": "震源・震度情報",
+    "area": "熊本県熊本地方",
+    "hypocenter": {
+      "latitude": 32.7,
+      "longitude": 130.7,
+      "depth_km": 10.0
+    },
+    "magnitude": 3.3,
+    "magnitude_text": "3.3",
+    "max_intensity": "2",
+    "report_count": 1,
+    "report_types": [
+      "震源・震度情報"
+    ]
+  },
+  {
     "event_id": "20270101152039",
     "origin_time": "2027-01-01T15:13:00+09:00",
     "latest_report_time": "2027-01-01T15:23:00+09:00",
