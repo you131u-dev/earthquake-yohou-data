@@ -2,16 +2,16 @@
   "schema_version": 2,
   "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2026-12-31T19:06:22.737150Z",
+  "generated_at": "2027-01-01T19:10:18.690574Z",
   "window_days": 7,
   "topics": [
     {
       "id": "groundwater",
       "label": "地下水・井戸水",
-      "post_count": 10,
+      "post_count": 13,
       "capped": false,
       "first_seen": "2026-12-26T06:55:57.641000Z",
-      "last_seen": "2026-12-31T12:46:13.652000Z",
+      "last_seen": "2026-12-31T23:13:15.551000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "assessment": {
         "status": "external_data",
@@ -23,12 +23,29 @@
       }
     },
     {
+      "id": "quiet",
+      "label": "地震前の静けさ",
+      "post_count": 5,
+      "capped": false,
+      "first_seen": "2026-12-28T23:24:55.945000Z",
+      "last_seen": "2027-01-01T06:43:43.540000Z",
+      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
+      "assessment": {
+        "status": "conditional_jma",
+        "status_label": "条件付きで検証可",
+        "summary": "場所・期間・対象マグニチュードを決めれば、JMA記録の地震回数を比較できます。",
+        "required_data": "具体的な地域、静かだった期間、比較する通常期間",
+        "method": "観測網・データ欠損を確認し、同じ地域・規模条件で前期間と比較します。",
+        "limitation": "SNS集計には場所と期間がなく、この投稿件数だけでは検証できません。"
+      }
+    },
+    {
       "id": "rumbling",
       "label": "地鳴り・異臭",
-      "post_count": 7,
+      "post_count": 5,
       "capped": false,
-      "first_seen": "2026-12-24T21:39:21.642000Z",
-      "last_seen": "2026-12-31T15:05:33.455000Z",
+      "first_seen": "2026-12-28T03:04:10.547000Z",
+      "last_seen": "2027-01-01T11:18:59.147000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E5%9C%B0%E9%B3%B4%E3%82%8A%20lang%3Aja",
       "assessment": {
         "status": "external_data",
@@ -54,23 +71,6 @@
         "required_data": "観察ログ、通常時の基準、観察地点、観察者数",
         "method": "通常時との行動頻度を比較し、地震記録との時間・距離関係を検証します。",
         "limitation": "SNSの体験談だけでは通常時の頻度や報告されなかった事例が分かりません。"
-      }
-    },
-    {
-      "id": "quiet",
-      "label": "地震前の静けさ",
-      "post_count": 1,
-      "capped": false,
-      "first_seen": "2026-12-28T23:24:55.945000Z",
-      "last_seen": "2026-12-28T23:24:55.945000Z",
-      "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
-      "assessment": {
-        "status": "conditional_jma",
-        "status_label": "条件付きで検証可",
-        "summary": "場所・期間・対象マグニチュードを決めれば、JMA記録の地震回数を比較できます。",
-        "required_data": "具体的な地域、静かだった期間、比較する通常期間",
-        "method": "観測網・データ欠損を確認し、同じ地域・規模条件で前期間と比較します。",
-        "limitation": "SNS集計には場所と期間がなく、この投稿件数だけでは検証できません。"
       }
     },
     {
