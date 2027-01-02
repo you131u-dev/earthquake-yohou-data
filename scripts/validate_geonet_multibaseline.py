@@ -9,10 +9,10 @@ No production files or datasets are changed.
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
-from statistics import median
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv, io, math, re
+from geonet_offset_estimator import mean_xyz, estimate_xyz_from_25_baselines
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN = urljoin(BASE, "pos_main.php")
@@ -114,14 +114,6 @@ def series_for(sid):
     if not values: raise RuntimeError("no daily rows")
     return values
 
-def med_xyz(values, days):
-    result=[]
-    for axis in range(3):
-        x=[values[d][axis] for d in days if d in values]
-        if len(x)<8: raise RuntimeError(f"insufficient samples {len(x)}; expected at least 8")
-        result.append(median(x))
-    return tuple(result)
-
 def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 
 def main():
@@ -130,7 +122,7 @@ def main():
     before=[EVENT-timedelta(days=i) for i in range(WINDOW+EXCLUDE,EXCLUDE,-1)]
     after=[EVENT+timedelta(days=i) for i in range(EXCLUDE+1,WINDOW+EXCLUDE+1)]
     target=series_for(TARGET)
-    raw_step=sub(med_xyz(target,after),med_xyz(target,before))
+    raw_step=sub(mean_xyz(target,after),mean_xyz(target,before))
     target_offset=next((x for x in off.get(TARGET,[]) if x["day"]==EVENT),None)
     if not target_offset: raise RuntimeError("target event correction row missing")
     candidates=[]
@@ -151,8 +143,8 @@ def main():
             # the minimum 8 used in the target diagnostic.
             if any(d not in ref for d in before+after):
                 rejected.append((sid,"missing_window_days")); continue
-            baseline_step=sub(sub(med_xyz(target,after),med_xyz(ref,after)),
-                              sub(med_xyz(target,before),med_xyz(ref,before)))
+            baseline_step=sub(sub(med_xyz(target,after),mean_xyz(ref,after)),
+                              sub(med_xyz(target,before),mean_xyz(ref,before)))
             accepted.append({"id":sid,"name":item["name"],"distance_km":km,"step":baseline_step})
             print("REFERENCE_OK",sid,item["name"],"distance_km",round(km,2),
                   "baseline_step_mm",tuple(round(x*1000,3) for x in baseline_step))
@@ -161,12 +153,7 @@ def main():
             rejected.append((sid,str(e)))
     if len(accepted)<REFERENCE_COUNT:
         raise RuntimeError(f"Only {len(accepted)} usable references; need {REFERENCE_COUNT}; rejected={rejected}")
-    means=[]
-    for axis in range(3):
-        vals=sorted(x["step"][axis] for x in accepted)
-        trimmed=vals[1:-1]  # discard one high and one low per component
-        means.append(sum(trimmed)/len(trimmed))
-    estimate=tuple(means)
+    estimate=estimate_xyz_from_25_baselines([x["step"] for x in accepted])
     correction=target_offset["xyz"]
     residual=tuple(estimate[i]+correction[i] for i in range(3))
     norm=lambda v: math.sqrt(sum(x*x for x in v))*1000
