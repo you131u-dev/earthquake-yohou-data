@@ -3167,24 +3167,5 @@
     "report_types": [
       "震源・震度情報"
     ]
-  },
-  {
-    "event_id": "20261203185903",
-    "origin_time": "2026-12-03T18:59:00+09:00",
-    "latest_report_time": "2026-12-03T19:01:00+09:00",
-    "latest_report_type": "震源・震度情報",
-    "area": "熊本県天草・芦北地方",
-    "hypocenter": {
-      "latitude": 32.3,
-      "longitude": 130.5,
-      "depth_km": 0.0
-    },
-    "magnitude": 2.5,
-    "magnitude_text": "2.5",
-    "max_intensity": "1",
-    "report_count": 1,
-    "report_types": [
-      "震源・震度情報"
-    ]
   }
 ]
