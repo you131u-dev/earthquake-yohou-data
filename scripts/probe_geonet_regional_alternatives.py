@@ -10,6 +10,7 @@ from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv, io, math, re
+from geonet_offset_estimator import select_event_windows
 
 BASE="https://terras.gsi.go.jp/"
 MAIN=urljoin(BASE,"pos_main.php")
@@ -108,11 +109,17 @@ def main():
                             d=date(int(z[0]),int(z[1]),int(z[2]))
                             if d.year==year: days.add(d)
                         except ValueError: pass
+                    available = {day: True for day in days}
+                    all_events = set(offsets[sid])
                     for event in sorted((d for d in offsets[sid] if d.year==year),reverse=True):
-                        before=[event-timedelta(days=i) for i in range(WINDOW+EXCLUDE,EXCLUDE,-1)]
-                        after=[event+timedelta(days=i) for i in range(EXCLUDE+1,WINDOW+EXCLUDE+1)]
-                        if all(d in days for d in before+after):
-                            found=event; break
+                        before,after=select_event_windows(
+                            available,event,window=WINDOW,max_days=50,exclude_days=EXCLUDE
+                        )
+                        if before is None or after is None:
+                            continue
+                        if all_events.intersection(before+after):
+                            continue
+                        found=event; break
                     if found: break
                 except Exception:
                     continue
