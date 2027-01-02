@@ -7,6 +7,7 @@ radii. Mesh-cell centers are approximate; no production data is changed.
 """
 import time
 import validate_geonet_regional_multibaseline as validator
+from geonet_offset_estimator import estimate_xyz_from_25_baselines
 
 TARGETS = [
     ("関東", "93023"),
@@ -35,11 +36,7 @@ def find_target_event(target_id, offsets):
 
 
 def trimmed_estimate(references):
-    estimate = []
-    for axis in range(3):
-        values = sorted(item[2][axis] for item in references)
-        estimate.append(sum(values[1:-1]) / len(values[1:-1]))
-    return tuple(estimate)
+    return estimate_xyz_from_25_baselines([item[2] for item in references])
 
 
 def main():
@@ -73,8 +70,7 @@ def main():
         accepted = []
         rejected = {}
         for distance, sid, item in candidates[:MAX_CANDIDATES]:
-            if any(row["day"] and abs((row["day"] - event).days) <=
-                   validator.WINDOW + validator.EXCLUDE
+            if any(row["day"] in before + after
                    for row in offsets.get(sid, [])):
                 rejected["offset_near_event"] = rejected.get("offset_near_event", 0) + 1
                 continue
@@ -84,10 +80,10 @@ def main():
                     rejected["missing_window_days"] = rejected.get("missing_window_days", 0) + 1
                     continue
                 delta = validator.sub(
-                    validator.sub(validator.med_xyz(target_series, after),
-                                  validator.med_xyz(reference, after)),
-                    validator.sub(validator.med_xyz(target_series, before),
-                                  validator.med_xyz(reference, before)))
+                    validator.sub(validator.mean_xyz(target_series, after),
+                                  validator.mean_xyz(reference, after)),
+                    validator.sub(validator.mean_xyz(target_series, before),
+                                  validator.mean_xyz(reference, before)))
                 accepted.append((sid, distance, delta))
             except Exception:
                 rejected["download_or_parse_error"] = rejected.get("download_or_parse_error", 0) + 1
