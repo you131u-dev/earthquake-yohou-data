@@ -2,15 +2,15 @@
   "schema_version": 2,
   "assessment_rules_version": 1,
   "source": "Bluesky public search",
-  "generated_at": "2027-01-02T06:43:09.388385Z",
+  "generated_at": "2027-01-02T19:04:42.512243Z",
   "window_days": 7,
   "topics": [
     {
       "id": "groundwater",
       "label": "地下水・井戸水",
-      "post_count": 13,
+      "post_count": 12,
       "capped": false,
-      "first_seen": "2026-12-26T06:55:57.641000Z",
+      "first_seen": "2026-12-28T00:01:07.751000Z",
       "last_seen": "2026-12-31T23:13:15.551000Z",
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "assessment": {

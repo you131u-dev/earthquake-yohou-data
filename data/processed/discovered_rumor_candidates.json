@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "Bluesky public search hashtag signals",
-  "generated_at": "2027-01-02T06:43:13.771579Z",
+  "generated_at": "2027-01-02T19:04:52.245434Z",
   "window_days": 7,
   "query_count": 3,
   "successful_query_count": 3,

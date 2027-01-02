@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2027-01-02T06:43:32.676523Z",
+  "generated_at": "2027-01-02T19:05:38.138044Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2027-01-02T06:43:09.388385Z",
+  "sns_generated_at": "2027-01-02T19:04:42.512243Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -14,7 +14,7 @@
     {
       "id": "groundwater",
       "title": "地下水・井戸水",
-      "post_count": 13,
+      "post_count": 12,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E4%BA%95%E6%88%B8%E6%B0%B4%20lang%3Aja",
       "page_url": "rumor-groundwater.html",
       "content_status": "needs_observation",
