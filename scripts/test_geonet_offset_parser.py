@@ -12,6 +12,7 @@ from geonet_offset_estimator import (
     mean_xyz,
     mean_of_23_closest_to_median,
     estimate_xyz_from_25_baselines,
+    select_event_windows,
 )
 
 
@@ -137,6 +138,36 @@ class OfficialEstimatorTests(unittest.TestCase):
         vectors = [(float(i), float(i), float(i)) for i in range(25)]
         estimate = estimate_xyz_from_25_baselines(vectors)
         self.assertEqual(estimate, (12.0, 12.0, 12.0))
+
+
+    def test_selects_nearest_ten_available_days_within_fifty_day_window(self):
+        from datetime import timedelta
+        event = date(2024, 6, 15)
+        values = {
+            event + timedelta(days=offset): (1.0, 2.0, 3.0)
+            for offset in list(range(-50, -1)) + list(range(2, 51))
+            if offset not in (-2, -3, 2)
+        }
+        before, after = select_event_windows(values, event)
+        self.assertEqual(len(before), 10)
+        self.assertEqual(len(after), 10)
+        self.assertEqual(before, sorted(before))
+        self.assertEqual(after, sorted(after))
+        self.assertTrue(all(day <= event - timedelta(days=2) for day in before))
+        self.assertTrue(all(day >= event + timedelta(days=2) for day in after))
+        self.assertEqual(before[-1], event - timedelta(days=4))
+        self.assertEqual(after[0], event + timedelta(days=3))
+
+    def test_select_event_windows_returns_none_when_ten_samples_unavailable(self):
+        from datetime import timedelta
+        event = date(2024, 6, 15)
+        values = {
+            event - timedelta(days=offset): (1.0, 2.0, 3.0)
+            for offset in range(2, 8)
+        }
+        before, after = select_event_windows(values, event)
+        self.assertIsNone(before)
+        self.assertIsNone(after)
 
     def test_outlier_reducer_requires_exactly_25_baselines(self):
         with self.assertRaisesRegex(ValueError, "expected 25"):
