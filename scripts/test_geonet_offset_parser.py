@@ -8,6 +8,12 @@ import csv
 import io
 import unittest
 
+from geonet_offset_estimator import (
+    mean_xyz,
+    mean_of_23_closest_to_median,
+    estimate_xyz_from_25_baselines,
+)
+
 
 BASELINE = date(2003, 9, 1)
 
@@ -108,6 +114,33 @@ class OffsetFileTests(unittest.TestCase):
             cumulative_xyz_correction(rows, "020862", date(2011, 1, 1)),
             (0.0, 0.0, 0.0),
         )
+
+
+
+class OfficialEstimatorTests(unittest.TestCase):
+    def test_pre_post_window_uses_arithmetic_mean_not_median(self):
+        days = list(range(10))
+        values = {day: (10.0 if day == 9 else 0.0, 2.0, -4.0) for day in days}
+        self.assertEqual(mean_xyz(values, days), (1.0, 2.0, -4.0))
+
+    def test_standard_window_rejects_missing_daily_samples(self):
+        days = list(range(10))
+        values = {day: (1.0, 2.0, 3.0) for day in days[:-1]}
+        with self.assertRaisesRegex(ValueError, "expected 10 daily samples"):
+            mean_xyz(values, days)
+
+    def test_two_outliers_can_be_on_the_same_side_of_the_median(self):
+        values = [0.0] * 23 + [100.0, 101.0]
+        self.assertEqual(mean_of_23_closest_to_median(values), 0.0)
+
+    def test_componentwise_25_to_23_estimator(self):
+        vectors = [(float(i), float(i), float(i)) for i in range(25)]
+        estimate = estimate_xyz_from_25_baselines(vectors)
+        self.assertEqual(estimate, (12.0, 12.0, 12.0))
+
+    def test_outlier_reducer_requires_exactly_25_baselines(self):
+        with self.assertRaisesRegex(ValueError, "expected 25"):
+            mean_of_23_closest_to_median([1.0] * 24)
 
 
 if __name__ == "__main__":
