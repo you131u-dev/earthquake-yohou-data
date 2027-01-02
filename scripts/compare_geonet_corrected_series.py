@@ -8,12 +8,12 @@ No production data is changed.
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
-from statistics import median
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv
 import io
 import math
+from geonet_offset_estimator import mean_xyz
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN_URL = urljoin(BASE, "pos_main.php")
@@ -149,16 +149,6 @@ def cumulative_offset(rows, day):
     return tuple(total)
 
 
-def median_xyz(series, days):
-    out = []
-    for axis in range(3):
-        samples = [series[d][axis] for d in days if d in series]
-        if len(samples) < 4:
-            raise RuntimeError(f"Insufficient samples: {len(samples)}")
-        out.append(median(samples))
-    return tuple(out)
-
-
 def vec_sub(a, b):
     return tuple(x - y for x, y in zip(a, b))
 
@@ -184,8 +174,8 @@ def main():
     for event in EVENTS:
         before_days = [event - timedelta(days=i) for i in range(WINDOW_DAYS + EXCLUDED_DAYS, EXCLUDED_DAYS, -1)]
         after_days = [event + timedelta(days=i) for i in range(EXCLUDED_DAYS + 1, WINDOW_DAYS + EXCLUDED_DAYS + 1)]
-        pre_raw = median_xyz(series, before_days)
-        post_raw = median_xyz(series, after_days)
+        pre_raw = mean_xyz(series, before_days)
+        post_raw = mean_xyz(series, after_days)
         raw_step = vec_sub(post_raw, pre_raw)
 
         # The downloaded file is the F5.1 offset-CORRECTION file. Its XYZ values
