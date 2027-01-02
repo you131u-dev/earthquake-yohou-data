@@ -109,13 +109,25 @@ def load_series(sid, year):
 def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 def norm(v): return math.sqrt(sum(x*x for x in v))*1000
 
+def filter_candidates_by_radius(candidates, max_radius_km=None):
+    """Keep only approximate mesh-centre candidates within the investigation radius."""
+    if max_radius_km is None:
+        return candidates
+    return [candidate for candidate in candidates if candidate[0] <= max_radius_km]
+
+def correction_reduces_residual(estimate, correction):
+    """Whether applying the listed correction reduces the estimated step norm."""
+    residual = tuple(estimate[i] + correction[i] for i in range(3))
+    return norm(residual) < norm(estimate)
+
 def event_windows(event, values):
     return select_event_windows(
         values, event, window=WINDOW, max_days=50, exclude_days=EXCLUDE
     )
 
-def choose_event(rows, target_series):
-    candidates=sorted((r for r in rows if r["day"] and MIN_EVENT<=r["day"]<=MAX_EVENT),
+def choose_event(rows, target_series, required_event=None):
+    candidates=sorted((r for r in rows if r["day"] and MIN_EVENT<=r["day"]<=MAX_EVENT
+                       and (required_event is None or r["day"] == required_event)),
                       key=lambda r:r["day"], reverse=True)
     for row in candidates:
         before,after=event_windows(row["day"],target_series)
@@ -130,22 +142,27 @@ def choose_event(rows, target_series):
         return row,before,after
     return None,None,None
 
-def validate_region(region, target_id, stations, offsets):
+def validate_region(region, target_id, stations, offsets, required_event=None,
+                    max_reference_radius_km=None, max_reference_candidates=SEARCH_LIMIT):
     if target_id not in stations:
-        print("REGION_SKIP",region,target_id,"target_missing_station_catalog"); return False
+        print("REGION_SKIP",region,target_id,"target_missing_station_catalog"); return None
     target_pos=mesh_center(stations[target_id]["mesh"])
     # Try the latest eligible offset event for which the target has complete windows.
     target_series_by_year={}
     target_series=None; event_row=before=after=None
-    for year in sorted({r["day"].year for r in offsets.get(target_id,[]) if r["day"] and MIN_EVENT<=r["day"]<=MAX_EVENT}, reverse=True):
+    target_years = ([required_event.year] if required_event else
+        sorted({r["day"].year for r in offsets.get(target_id,[]) if r["day"] and MIN_EVENT<=r["day"]<=MAX_EVENT}, reverse=True))
+    for year in target_years:
         try:
             target_series=load_series(target_id,year); target_series_by_year[year]=target_series
-            event_row,before,after=choose_event([r for r in offsets[target_id] if r["day"] and r["day"].year==year],target_series)
+            event_row,before,after=choose_event(offsets.get(target_id,[]),target_series,required_event)
             if event_row: break
         except Exception as e:
             print("TARGET_YEAR_SKIP",region,target_id,year,str(e))
     if not event_row:
-        print("REGION_SKIP",region,target_id,"no_eligible_target_offset_with_complete_windows"); return False
+        reason = "required_event_not_eligible" if required_event else "no_eligible_target_offset_with_complete_windows"
+        print("REGION_SKIP",region,target_id,reason, required_event.isoformat() if required_event else "")
+        return None
     event=event_row["day"]; year=event.year
     print("REGION_EVENT",region,target_id,stations[target_id]["name"],event.isoformat())
     candidates=[]
@@ -153,8 +170,9 @@ def validate_region(region, target_id, stations, offsets):
         if sid==target_id: continue
         candidates.append((distance_km(target_pos,mesh_center(item["mesh"])),sid,item))
     candidates.sort(key=lambda x:x[0])
+    candidates = filter_candidates_by_radius(candidates, max_reference_radius_km)
     accepted=[]; rejected=[]
-    for km,sid,item in candidates[:SEARCH_LIMIT]:
+    for km,sid,item in candidates[:max_reference_candidates]:
         near=[r for r in offsets.get(sid,[]) if r["day"] in before+after]
         if near:
             rejected.append((sid,"offset_near_event")); continue
@@ -169,7 +187,8 @@ def validate_region(region, target_id, stations, offsets):
         except Exception as e: rejected.append((sid,str(e)))
     if len(accepted)<REFERENCE_COUNT:
         print("REGION_INSUFFICIENT",region,event.isoformat(),"usable",len(accepted),"needed",REFERENCE_COUNT,
-              "rejected_sample",rejected[:8]); return False
+              "max_reference_radius_km",max_reference_radius_km,
+              "rejected_sample",rejected[:8]); return None
     estimate=estimate_xyz_from_25_baselines([x[2] for x in accepted])
     correction=event_row["xyz"]
     residual=tuple(estimate[i]+correction[i] for i in range(3))
@@ -181,19 +200,43 @@ def validate_region(region, target_id, stations, offsets):
           "residual_mm",tuple(round(x*1000,3) for x in residual),
           "estimate_norm_mm",round(norm(estimate),3),"residual_norm_mm",round(norm(residual),3),
           "residual_smaller",norm(residual)<norm(estimate))
-    return True
+    estimate_norm = norm(estimate)
+    residual_norm = norm(residual)
+    correction_improves = correction_reduces_residual(estimate, correction)
+    print("REGION_CORRECTION_EFFECT", region,
+          "reduces_estimated_step_norm", correction_improves,
+          "estimate_norm_mm", round(estimate_norm, 3),
+          "residual_norm_mm", round(residual_norm, 3))
+    return {
+        "baseline_coverage": True,
+        "correction_reduces_residual": correction_improves,
+        "estimate_norm_mm": estimate_norm,
+        "residual_norm_mm": residual_norm,
+        "reference_count": len(accepted),
+        "farthest_reference_km": accepted[-1][1],
+        "reference_stations": [
+            {"station_id": sid, "distance_km": round(km, 2)}
+            for sid, km, _ in accepted
+        ],
+    }
 
 def main():
     stations=load_stations(); offsets=load_offsets()
     print("STATION_CATALOG_COUNT",len(stations),"OFFSET_STATION_COUNT",len(offsets))
-    passed=0
+    coverage_regions=0
+    improved_regions=0
     for region,target in TARGETS:
         try:
-            if validate_region(region,target,stations,offsets): passed+=1
+            result=validate_region(region,target,stations,offsets)
+            if result:
+                coverage_regions+=1
+                if result["correction_reduces_residual"]:
+                    improved_regions+=1
         except Exception as e:
             print("REGION_ERROR",region,target,repr(e))
         time.sleep(0.2)
-    print("REGIONAL_VALIDATION_SUMMARY","passed",passed,"of",len(TARGETS))
-    if passed<3: raise SystemExit("Fewer than 3 regional checks passed; do not treat regional validation as established.")
+    print("REGIONAL_BASELINE_COVERAGE_SUMMARY","coverage_regions",coverage_regions,"of",len(TARGETS))
+    print("REGIONAL_CORRECTION_IMPROVEMENT_SUMMARY","improved_regions",improved_regions,"of",coverage_regions)
+    if coverage_regions<3: raise SystemExit("Fewer than 3 regions had sufficient 25-reference coverage; do not treat regional coverage as established.")
 
 if __name__=="__main__": main()
