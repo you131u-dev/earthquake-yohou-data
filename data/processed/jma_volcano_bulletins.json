@@ -3,10 +3,17 @@
   "source": "気象庁防災情報XML・地震火山情報（長期フィード）",
   "source_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
   "guide_url": "https://xml.kishou.go.jp/xmlpull",
-  "generated_at": "2027-01-02T03:54:47+00:00",
+  "generated_at": "2027-01-02T07:02:37+00:00",
   "feed_retention_note": "長期フィードは毎時更新され、数日間の電文を掲載。",
   "interpretation": "重要な火山関連発表のタイトル・原文リンクを抽出。詳細XMLから火山名を特定できた場合のみ地方分類。該当発表がないことは火山活動がないことを意味しない。",
   "entries": [
+    {
+      "title": "火山の状況に関する解説情報",
+      "updated": "2027-01-02T07:00:09Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20270102070009_0_VFVO51_010000.xml",
+      "volcano_name": "草津白根山",
+      "region": "関東"
+    },
     {
       "title": "火山の状況に関する解説情報",
       "updated": "2027-01-01T07:03:37Z",
@@ -109,8 +116,8 @@
       "title": "火山の状況に関する解説情報",
       "updated": "2026-12-30T07:30:11Z",
       "url": "https://www.data.jma.go.jp/developer/xml/data/20261230073011_0_VFVO51_040000.xml",
-      "volcano_name": "八甲田山",
-      "region": "東北"
+      "volcano_name": null,
+      "region": null
     },
     {
       "title": "噴火に関する火山観測報",
