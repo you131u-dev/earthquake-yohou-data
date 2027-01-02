@@ -11,7 +11,7 @@ from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv, io, math, re, time
-from geonet_offset_estimator import mean_xyz, estimate_xyz_from_25_baselines
+from geonet_offset_estimator import mean_xyz, select_event_windows, estimate_xyz_from_25_baselines
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN = urljoin(BASE, "pos_main.php")
@@ -109,18 +109,25 @@ def load_series(sid, year):
 def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 def norm(v): return math.sqrt(sum(x*x for x in v))*1000
 
-def event_windows(event):
-    before=[event-timedelta(days=i) for i in range(WINDOW+EXCLUDE,EXCLUDE,-1)]
-    after=[event+timedelta(days=i) for i in range(EXCLUDE+1,WINDOW+EXCLUDE+1)]
-    return before,after
+def event_windows(event, values):
+    return select_event_windows(
+        values, event, window=WINDOW, max_days=50, exclude_days=EXCLUDE
+    )
 
 def choose_event(rows, target_series):
     candidates=sorted((r for r in rows if r["day"] and MIN_EVENT<=r["day"]<=MAX_EVENT),
                       key=lambda r:r["day"], reverse=True)
     for row in candidates:
-        before,after=event_windows(row["day"])
-        if all(d in target_series for d in before+after):
-            return row,before,after
+        before,after=event_windows(row["day"],target_series)
+        if before is None or after is None:
+            continue
+        other_events = {
+            item["day"] for item in rows
+            if item["day"] and item["day"] != row["day"]
+        }
+        if other_events.intersection(before + after):
+            continue
+        return row,before,after
     return None,None,None
 
 def validate_region(region, target_id, stations, offsets):
@@ -148,7 +155,7 @@ def validate_region(region, target_id, stations, offsets):
     candidates.sort(key=lambda x:x[0])
     accepted=[]; rejected=[]
     for km,sid,item in candidates[:SEARCH_LIMIT]:
-        near=[r for r in offsets.get(sid,[]) if r["day"] and abs((r["day"]-event).days)<=WINDOW+EXCLUDE]
+        near=[r for r in offsets.get(sid,[]) if r["day"] in before+after]
         if near:
             rejected.append((sid,"offset_near_event")); continue
         try:
