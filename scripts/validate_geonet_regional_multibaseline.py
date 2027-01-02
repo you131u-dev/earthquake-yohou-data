@@ -8,10 +8,10 @@ survey-grade station coordinates. No production data is changed.
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
-from statistics import median
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv, io, math, re, time
+from geonet_offset_estimator import mean_xyz, estimate_xyz_from_25_baselines
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN = urljoin(BASE, "pos_main.php")
@@ -106,14 +106,6 @@ def load_series(sid, year):
     if not values: raise RuntimeError("no daily POS rows")
     return values
 
-def med_xyz(values, days):
-    ans=[]
-    for axis in range(3):
-        xs=[values[d][axis] for d in days if d in values]
-        if len(xs)<8: raise RuntimeError(f"only {len(xs)} samples")
-        ans.append(median(xs))
-    return tuple(ans)
-
 def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 def norm(v): return math.sqrt(sum(x*x for x in v))*1000
 
@@ -163,19 +155,16 @@ def validate_region(region, target_id, stations, offsets):
             ref=load_series(sid,year)
             if any(d not in ref for d in before+after):
                 rejected.append((sid,"missing_window_days")); continue
-            delta=sub(sub(med_xyz(target_series,after),med_xyz(ref,after)),
-                      sub(med_xyz(target_series,before),med_xyz(ref,before)))
+            delta=sub(sub(mean_xyz(target_series,after),mean_xyz(ref,after)),
+                      sub(mean_xyz(target_series,before),mean_xyz(ref,before)))
             accepted.append((sid,km,delta))
             if len(accepted)>=REFERENCE_COUNT: break
         except Exception as e: rejected.append((sid,str(e)))
     if len(accepted)<REFERENCE_COUNT:
         print("REGION_INSUFFICIENT",region,event.isoformat(),"usable",len(accepted),"needed",REFERENCE_COUNT,
               "rejected_sample",rejected[:8]); return False
-    estimate=[]
-    for axis in range(3):
-        vals=sorted(x[2][axis] for x in accepted)
-        estimate.append(sum(vals[1:-1])/len(vals[1:-1]))
-    estimate=tuple(estimate); correction=event_row["xyz"]
+    estimate=estimate_xyz_from_25_baselines([x[2] for x in accepted])
+    correction=event_row["xyz"]
     residual=tuple(estimate[i]+correction[i] for i in range(3))
     print("REGION_RESULT",region,"target",target_id,"event",event.isoformat(),
           "reference_count",len(accepted),"nearest_km",round(accepted[0][1],2),
