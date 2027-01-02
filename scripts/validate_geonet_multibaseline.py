@@ -12,7 +12,7 @@ from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv, io, math, re
-from geonet_offset_estimator import mean_xyz, estimate_xyz_from_25_baselines
+from geonet_offset_estimator import mean_xyz, select_event_windows, estimate_xyz_from_25_baselines
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN = urljoin(BASE, "pos_main.php")
@@ -119,9 +119,13 @@ def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 def main():
     st=stations(); off=offsets()
     target_pos=mesh_center(st[TARGET]["mesh"])
-    before=[EVENT-timedelta(days=i) for i in range(WINDOW+EXCLUDE,EXCLUDE,-1)]
-    after=[EVENT+timedelta(days=i) for i in range(EXCLUDE+1,WINDOW+EXCLUDE+1)]
     target=series_for(TARGET)
+    before,after=select_event_windows(target,EVENT,window=WINDOW,max_days=50,exclude_days=EXCLUDE)
+    if before is None or after is None:
+        raise RuntimeError("fewer than 10 target observations within the official 50-day windows")
+    other_target_events={x["day"] for x in off.get(TARGET,[]) if x["day"] and x["day"]!=EVENT}
+    if other_target_events.intersection(before+after):
+        raise RuntimeError("another target offset falls inside the selected event windows")
     raw_step=sub(mean_xyz(target,after),mean_xyz(target,before))
     target_offset=next((x for x in off.get(TARGET,[]) if x["day"]==EVENT),None)
     if not target_offset: raise RuntimeError("target event correction row missing")
