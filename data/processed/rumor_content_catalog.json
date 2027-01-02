@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "rules_version": 1,
-  "generated_at": "2027-01-01T19:10:42.789723Z",
+  "generated_at": "2027-01-02T06:43:32.676523Z",
   "source": "Bluesky public search aggregates + JMA catalog analysis",
-  "sns_generated_at": "2027-01-01T19:10:18.690574Z",
+  "sns_generated_at": "2027-01-02T06:43:09.388385Z",
   "analysis_period": {
     "start": "2015-01-01",
     "end": "2024-12-31"
@@ -28,7 +28,7 @@
     {
       "id": "quiet",
       "title": "地震が少ないと、大地震が近い？",
-      "post_count": 5,
+      "post_count": 6,
       "search_url": "https://bsky.app/search?q=%E5%9C%B0%E9%9C%87%20%E9%9D%99%E3%81%8B%20lang%3Aja",
       "page_url": "rumor-quiescence.html",
       "content_status": "evidence_available",
