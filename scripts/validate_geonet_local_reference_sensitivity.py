@@ -1,37 +1,34 @@
 #!/usr/bin/env python3
-"""Investigation-only sensitivity check for local GEONET reference baselines.
+"""Sensitivity-check only the alternate targets that passed the local-radius gate.
 
-Reuses the PR's event/window and component-wise trimmed-mean diagnostic, but
-reports whether 25 usable reference stations exist within progressively larger
-radii. Mesh-cell centers are approximate; no production data is changed.
+Uses the exact candidate event date selected by validate_geonet_alternative_regions.
+Mesh-cell centres are approximate; no production data is changed.
 """
+import json
 import time
+from datetime import date
+from pathlib import Path
 import validate_geonet_regional_multibaseline as validator
 from geonet_offset_estimator import estimate_xyz_from_25_baselines
 
-TARGETS = [
-    ("関東", "93023"),
-    ("中国", "950387"),
-    ("九州", "950450"),
-    ("沖縄", "111190"),
-]
-RADII_KM = (50, 100, 150, 200, 300, 500)
-MAX_CANDIDATES = 45
+VALIDATED_FILE = Path("geonet_alternative_validation.json")
+RADII_KM = (50, 100, 150, 200)
 
 
-def find_target_event(target_id, offsets):
-    rows = [r for r in offsets.get(target_id, [])
-            if r["day"] and validator.MIN_EVENT <= r["day"] <= validator.MAX_EVENT]
-    years = sorted({r["day"].year for r in rows}, reverse=True)
-    for year in years:
-        try:
-            series = validator.load_series(target_id, year)
-            event, before, after = validator.choose_event(
-                [r for r in rows if r["day"].year == year], series)
-            if event:
-                return series, event, before, after
-        except Exception as exc:
-            print("LOCAL_TARGET_YEAR_SKIP", target_id, year, repr(exc))
+def find_target_event(target_id, required_event, offsets):
+    rows = [r for r in offsets.get(target_id, []) if r["day"] == required_event]
+    if not rows:
+        print("LOCAL_TARGET_EVENT_MISSING", target_id, required_event.isoformat())
+        return None, None, None, None
+    try:
+        series = validator.load_series(target_id, required_event.year)
+        event, before, after = validator.choose_event(
+            rows, series, required_event=required_event
+        )
+        if event:
+            return series, event, before, after
+    except Exception as exc:
+        print("LOCAL_TARGET_YEAR_SKIP", target_id, required_event.year, repr(exc))
     return None, None, None, None
 
 
@@ -40,40 +37,34 @@ def trimmed_estimate(references):
 
 
 def main():
+    if not VALIDATED_FILE.is_file():
+        raise SystemExit("Validated candidate file missing; run validate_geonet_alternative_regions.py first.")
+    with VALIDATED_FILE.open(encoding="utf-8") as source:
+        targets = json.load(source)
     stations = validator.load_stations()
     offsets = validator.load_offsets()
     print("LOCAL_REFERENCE_CATALOG", len(stations), "stations",
           len(offsets), "offset_station_records")
     checked = 0
 
-    for region, target_id in TARGETS:
+    for region, candidate in targets.items():
+        target_id = candidate["station_id"]
+        required_event = date.fromisoformat(candidate["event"])
         if target_id not in stations:
             print("LOCAL_REGION_SKIP", region, target_id, "target_missing_station_catalog")
             continue
 
-        target_series, event_row, before, after = find_target_event(target_id, offsets)
+        target_series, event_row, before, after = find_target_event(target_id, required_event, offsets)
         if not event_row:
             print("LOCAL_REGION_SKIP", region, target_id, "no_eligible_target_event")
             continue
 
         event = event_row["day"]
-        target_position = validator.mesh_center(stations[target_id]["mesh"])
-        candidates = []
-        for sid, item in stations.items():
-            if sid == target_id:
-                continue
-            distance = validator.distance_km(
-                target_position, validator.mesh_center(item["mesh"]))
-            candidates.append((distance, sid, item))
-        candidates.sort(key=lambda item: item[0])
-
         accepted = []
         rejected = {}
-        for distance, sid, item in candidates[:MAX_CANDIDATES]:
-            if any(row["day"] in before + after
-                   for row in offsets.get(sid, [])):
-                rejected["offset_near_event"] = rejected.get("offset_near_event", 0) + 1
-                continue
+        for reference_item in candidate["reference_stations"]:
+            sid = reference_item["station_id"]
+            distance = float(reference_item["distance_km"])
             try:
                 reference = validator.load_series(sid, event.year)
                 if any(day not in reference for day in before + after):
@@ -87,11 +78,10 @@ def main():
                 accepted.append((sid, distance, delta))
             except Exception:
                 rejected["download_or_parse_error"] = rejected.get("download_or_parse_error", 0) + 1
-            if len(accepted) >= 25 and accepted[-1][1] > RADII_KM[-1]:
-                break
 
         print("LOCAL_REGION_EVENT", region, target_id, stations[target_id]["name"],
               event.isoformat(), "usable_references", len(accepted),
+              "validation_farthest_reference_km", candidate["farthest_reference_km"],
               "rejected", rejected)
         for radius in RADII_KM:
             selected = [item for item in accepted if item[1] <= radius][:25]
@@ -113,7 +103,7 @@ def main():
         time.sleep(0.2)
 
     print("LOCAL_REFERENCE_SENSITIVITY_SUMMARY", "targets_checked", checked,
-          "of", len(TARGETS))
+          "of", len(targets))
 
 
 if __name__ == "__main__":

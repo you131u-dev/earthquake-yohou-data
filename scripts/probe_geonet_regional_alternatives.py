@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 from urllib.parse import urlencode, urljoin
 from urllib.request import Request, build_opener, HTTPCookieProcessor
-import csv, io, math, re
+import csv, io, json, math, re
 from geonet_offset_estimator import select_event_windows
 
 BASE="https://terras.gsi.go.jp/"
@@ -59,6 +59,26 @@ def distance_km(a,b):
     h=math.sin((a2-a1)/2)**2+math.cos(a1)*math.cos(a2)*math.sin((o2-o1)/2)**2
     return 6371*2*math.asin(math.sqrt(h))
 
+MAX_EVENTS_PER_STATION = 3
+MAX_CANDIDATES_PER_REGION = 15
+
+def find_eligible_events(events, available_days, max_events=MAX_EVENTS_PER_STATION):
+    available = {day: True for day in available_days}
+    all_events = set(events)
+    eligible = []
+    for event in sorted(all_events, reverse=True):
+        before, after = select_event_windows(
+            available, event, window=WINDOW, max_days=50, exclude_days=EXCLUDE
+        )
+        if before is None or after is None:
+            continue
+        if all_events.intersection(before + after):
+            continue
+        eligible.append(event)
+        if len(eligible) >= max_events:
+            break
+    return eligible
+
 def main():
     p=TableParser(); p.feed(get(STATION_LIST).decode("utf-8","replace"))
     stations={}
@@ -76,6 +96,7 @@ def main():
         except ValueError: continue
         if MIN_EVENT<=d<=MAX_EVENT: offsets.setdefault(sid,[]).append(d)
     print("ALTERNATIVE_PROBE_CATALOG",len(stations),"stations_with_events",len(offsets))
+    candidate_output = {}
     for region,base_id in TARGETS:
         if base_id not in stations:
             print("ALTERNATIVE_REGION_SKIP",region,"base_station_missing"); continue
@@ -88,8 +109,8 @@ def main():
         ranked.sort(key=lambda x:x[0])
         eligible=[]
         for km,sid,item in ranked[:15]:
-            years=sorted({d.year for d in offsets[sid] if d.year >= 2020},reverse=True)
-            found=None
+            years=sorted({d.year for d in offsets[sid] if MIN_EVENT <= d <= MAX_EVENT},reverse=True)
+            found_events=[]
             for year in years:
                 try:
                     payload=urlencode({"sol":"F5.1","observation_cd":sid,"YEAR":str(year)}).encode()
@@ -109,24 +130,28 @@ def main():
                             d=date(int(z[0]),int(z[1]),int(z[2]))
                             if d.year==year: days.add(d)
                         except ValueError: pass
-                    available = {day: True for day in days}
-                    all_events = set(offsets[sid])
-                    for event in sorted((d for d in offsets[sid] if d.year==year),reverse=True):
-                        before,after=select_event_windows(
-                            available,event,window=WINDOW,max_days=50,exclude_days=EXCLUDE
-                        )
-                        if before is None or after is None:
-                            continue
-                        if all_events.intersection(before+after):
-                            continue
-                        found=event; break
-                    if found: break
+                    events_in_year=[d for d in offsets[sid] if d.year==year]
+                    found_events.extend(find_eligible_events(
+                        events_in_year, days,
+                        max_events=MAX_EVENTS_PER_STATION-len(found_events)
+                    ))
+                    if len(found_events)>=MAX_EVENTS_PER_STATION: break
                 except Exception:
                     continue
-            if found:
+            for found in found_events:
                 eligible.append((km,sid,item["name"],found.isoformat()))
-                print("ALTERNATIVE_ELIGIBLE",region,"station",sid,item["name"],"distance_km",round(km,2),"event",found.isoformat())
-                if len(eligible)>=5: break
-        print("ALTERNATIVE_REGION_SUMMARY",region,"candidates_checked",min(len(ranked),15),"eligible",len(eligible))
+                print("ALTERNATIVE_ELIGIBLE",region,"station",sid,item["name"],
+                      "distance_km",round(km,2),"event",found.isoformat())
+                if len(eligible)>=MAX_CANDIDATES_PER_REGION: break
+            if len(eligible)>=MAX_CANDIDATES_PER_REGION: break
+        print("ALTERNATIVE_REGION_SUMMARY",region,"candidates_checked",min(len(ranked),15),"eligible_event_candidates",len(eligible))
+        candidate_output[region] = [
+            {"station_id": sid, "name": name, "distance_km": round(km, 2), "event": event}
+            for km, sid, name, event in eligible
+        ]
         if not eligible: print("ALTERNATIVE_NONE",region)
+    with open("geonet_alternative_candidates.json", "w", encoding="utf-8") as output:
+        json.dump(candidate_output, output, ensure_ascii=False, indent=2)
+    print("ALTERNATIVE_CANDIDATE_FILE", "geonet_alternative_candidates.json",
+          "regions_with_candidates", sum(bool(items) for items in candidate_output.values()))
 if __name__=="__main__": main()
