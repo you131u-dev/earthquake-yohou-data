@@ -1,0 +1,31 @@
+name: Probe GEONET public web download
+
+on:
+  push:
+    branches: [investigate/geonet-offset-sign-and-windows]
+  workflow_dispatch:
+
+concurrency:
+  group: geonet-investigation-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/test_geonet_offset_parser.py
+      - run: python scripts/probe_geonet_web_download.py
+      - run: python scripts/compare_geonet_corrected_series.py
+      - run: python scripts/probe_geonet_nationwide_access.py
+      - run: python scripts/validate_geonet_multibaseline.py
+      - run: python scripts/validate_geonet_regional_multibaseline.py
+      - run: python scripts/probe_geonet_regional_alternatives.py
+      - run: python scripts/validate_geonet_alternative_regions.py
+      - run: python scripts/validate_geonet_local_reference_sensitivity.py
