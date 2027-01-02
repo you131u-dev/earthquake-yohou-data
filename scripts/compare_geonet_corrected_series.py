@@ -13,7 +13,7 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 import csv
 import io
 import math
-from geonet_offset_estimator import mean_xyz
+from geonet_offset_estimator import mean_xyz, select_event_windows
 
 BASE = "https://terras.gsi.go.jp/"
 MAIN_URL = urljoin(BASE, "pos_main.php")
@@ -172,8 +172,10 @@ def main():
         series.update(load_station_year(year))
 
     for event in EVENTS:
-        before_days = [event - timedelta(days=i) for i in range(WINDOW_DAYS + EXCLUDED_DAYS, EXCLUDED_DAYS, -1)]
-        after_days = [event + timedelta(days=i) for i in range(EXCLUDED_DAYS + 1, WINDOW_DAYS + EXCLUDED_DAYS + 1)]
+        before_days, after_days = select_event_windows(series, event)
+        if before_days is None or after_days is None:
+            print("EVENT_SKIP", event.isoformat(), "fewer than 10 observations within 50 days")
+            continue
         pre_raw = mean_xyz(series, before_days)
         post_raw = mean_xyz(series, after_days)
         raw_step = vec_sub(post_raw, pre_raw)
