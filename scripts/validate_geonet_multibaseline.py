@@ -143,8 +143,8 @@ def main():
             # the minimum 8 used in the target diagnostic.
             if any(d not in ref for d in before+after):
                 rejected.append((sid,"missing_window_days")); continue
-            baseline_step=sub(sub(med_xyz(target,after),mean_xyz(ref,after)),
-                              sub(med_xyz(target,before),mean_xyz(ref,before)))
+            baseline_step=sub(sub(mean_xyz(target,after),mean_xyz(ref,after)),
+                              sub(mean_xyz(target,before),mean_xyz(ref,before)))
             accepted.append({"id":sid,"name":item["name"],"distance_km":km,"step":baseline_step})
             print("REFERENCE_OK",sid,item["name"],"distance_km",round(km,2),
                   "baseline_step_mm",tuple(round(x*1000,3) for x in baseline_step))
