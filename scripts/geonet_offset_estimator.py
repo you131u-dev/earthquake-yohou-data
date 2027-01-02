@@ -6,6 +6,7 @@ then removes the two baseline estimates with the largest absolute deviation
 from the component-wise median before averaging the remaining 23.
 """
 from statistics import median
+from datetime import timedelta
 
 
 def mean_xyz(values, days):
@@ -24,6 +25,31 @@ def mean_xyz(values, days):
             )
         result.append(sum(samples) / len(samples))
     return tuple(result)
+
+
+
+def select_event_windows(values, event_day, window=10, max_days=50, exclude_days=1):
+    """Choose the nearest available 10 observations on each side within 50 days.
+
+    The event day and the adjacent day on each side are excluded. Returns
+    chronological lists, or (None, None) when either side has fewer than the
+    requested number of observations.
+    """
+    before_candidates = [
+        day for day in values
+        if event_day - timedelta(days=max_days) <= day
+        <= event_day - timedelta(days=exclude_days + 1)
+    ]
+    after_candidates = [
+        day for day in values
+        if event_day + timedelta(days=exclude_days + 1) <= day
+        <= event_day + timedelta(days=max_days)
+    ]
+    before = sorted(before_candidates, reverse=True)[:window]
+    after = sorted(after_candidates)[:window]
+    if len(before) != window or len(after) != window:
+        return None, None
+    return sorted(before), after
 
 
 def mean_of_23_closest_to_median(values):
