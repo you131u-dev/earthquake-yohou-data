@@ -138,7 +138,7 @@ def main():
     accepted=[]; rejected=[]
     for km,sid,item in candidates[:SEARCH_LIMIT]:
         # Avoid reference stations with an offset event close to either window.
-        nearby=[x for x in off.get(sid,[]) if x["day"] and abs((x["day"]-EVENT).days)<=WINDOW+EXCLUDE]
+        nearby=[x for x in off.get(sid,[]) if x["day"] in before+after]
         if nearby:
             rejected.append((sid,"offset_near_event")); continue
         try:
